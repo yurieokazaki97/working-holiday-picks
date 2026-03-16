@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Working Holiday PICKS — 日本人が行ける全31カ国ガイド</title>
+<style>
+:root{
+  --primary:#7C5CFC;--primary-light:#EDE9FF;
+  --accent:#F59E0B;--accent-light:#FFFBEB;
+  --green:#10B981;--green-light:#D1FAE5;
+  --red:#EF4444;--blue:#3B82F6;
+  --text:#1A1A2E;--muted:#6B7280;
+  --bg:#F8F7FF;--card:#FFFFFF;
+  --border:#E5E7EB;--nav-bg:#FFFFFF;
+  --shadow:0 2px 12px rgba(124,92,252,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+
+/* ── HEADER ── */
+.site-header{position:sticky;top:0;z-index:200;background:var(--nav-bg);border-bottom:1px solid var(--border);box-shadow:var(--shadow);}
+.header-inner{max-width:960px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.logo{display:flex;flex-direction:column;line-height:1;cursor:pointer;white-space:nowrap;gap:2px;}
+.logo-main{font-size:17px;font-weight:900;letter-spacing:-.3px;background:linear-gradient(90deg,#7C5CFC,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.logo-sub{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#888;text-transform:uppercase;}
+.main-nav{display:flex;gap:4px;align-items:center;}
+.nav-link{padding:7px 12px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;transition:all .15s;}
+.nav-link:hover{background:var(--primary-light);color:var(--primary);}
+.nav-link.active{background:var(--primary-light);color:var(--primary);}
+.hamburger{display:none;background:none;border:none;font-size:22px;cursor:pointer;padding:4px;}
+.mobile-menu{display:none;flex-direction:column;gap:2px;padding:8px 16px 12px;border-top:1px solid var(--border);background:var(--nav-bg);}
+.mobile-menu.open{display:flex;}
+.mobile-menu .nav-link{padding:10px 12px;font-size:14px;}
+
+/* ── CONTAINER ── */
+.container{max-width:960px;margin:0 auto;padding:0 20px;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#7C5CFC 0%,#A78BFA 40%,#F59E0B 100%);padding:72px 20px 56px;text-align:center;color:#fff;}
+.hero-flags{font-size:28px;letter-spacing:4px;margin-bottom:16px;}
+.hero-title{font-size:clamp(26px,5vw,46px);font-weight:900;line-height:1.2;margin-bottom:14px;}
+.hero-sub{font-size:clamp(14px,2vw,18px);opacity:.9;max-width:560px;margin:0 auto 24px;line-height:1.7;}
+.hero-pill{display:inline-block;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4);border-radius:40px;padding:6px 18px;font-size:14px;font-weight:700;margin-bottom:28px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-hero{padding:13px 28px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;border:none;}
+.btn-hero-primary{background:#fff;color:var(--primary);}
+.btn-hero-secondary{background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.6);}
+.btn-hero-primary:hover{background:#f0edff;}
+.btn-hero-secondary:hover{background:rgba(255,255,255,.3);}
+
+/* ── SECTION ── */
+.section{padding:60px 0;}
+.section-title{font-size:clamp(20px,3vw,28px);font-weight:800;margin-bottom:8px;}
+.section-sub{color:var(--muted);font-size:15px;margin-bottom:36px;}
+.section-header{margin-bottom:36px;}
+.divider{height:1px;background:var(--border);margin:0;}
+.flex-between{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+
+/* ── STAT STRIP ── */
+.stat-strip{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:36px 0;}
+.stat-item{text-align:center;}
+.stat-num{font-size:24px;font-weight:900;color:var(--primary);}
+.stat-label{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* ── FEATURE CARDS ── */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 18px;cursor:pointer;transition:all .2s;}
+.feature-card:hover{border-color:var(--primary);box-shadow:0 4px 20px rgba(124,92,252,.15);transform:translateY(-2px);}
+.feature-icon{font-size:30px;margin-bottom:10px;}
+.feature-name{font-size:15px;font-weight:800;margin-bottom:6px;}
+.feature-desc{font-size:13px;color:var(--muted);line-height:1.5;}
+
+/* ── ROADMAP ── */
+.roadmap-grid{display:grid;grid-template-columns:1fr;gap:14px;max-width:720px;}
+.roadmap-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 60px 16px 22px;position:relative;overflow:hidden;}
+.roadmap-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--primary);}
+.roadmap-time{font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-light);padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:8px;}
+.roadmap-title{font-size:15px;font-weight:800;margin-bottom:6px;}
+.roadmap-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:8px;}
+.roadmap-tips{font-size:12px;color:var(--text);line-height:1.8;}
+.roadmap-tips li{padding-left:14px;position:relative;}
+.roadmap-tips li::before{content:'→';position:absolute;left:0;color:var(--primary);font-size:11px;}
+.roadmap-num{position:absolute;right:14px;top:10px;font-size:36px;font-weight:900;color:var(--border);line-height:1;}
+
+/* ── COUNTRY CARDS ── */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.filter-btn{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;border:1.5px solid var(--border);background:var(--card);cursor:pointer;color:var(--muted);transition:all .15s;}
+.filter-btn.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.country-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:all .2s;}
+.country-card:hover{border-color:var(--primary);box-shadow:0 4px 20px rgba(124,92,252,.12);transform:translateY(-2px);}
+.cc-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.cc-flag{font-size:32px;}
+.cc-name{font-size:17px;font-weight:800;}
+.cc-region{font-size:11px;color:var(--muted);}
+.cc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.tag{font-size:11px;padding:3px 8px;border-radius:8px;font-weight:600;}
+.tag-pop{background:#EDE9FF;color:#7C5CFC;}
+.tag-work{background:#D1FAE5;color:#065F46;}
+.tag-lang{background:#DBEAFE;color:#1E40AF;}
+.tag-cost{background:#FEE2E2;color:#991B1B;}
+.cc-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cc-stat{background:var(--bg);border-radius:8px;padding:8px 10px;}
+.cc-stat-label{font-size:10px;color:var(--muted);margin-bottom:2px;}
+.cc-stat-value{font-size:12px;font-weight:700;}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;overflow-y:auto;}
+.modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;}
+.modal{background:var(--card);border-radius:20px;max-width:680px;width:100%;margin:auto;}
+.modal-header{background:linear-gradient(135deg,var(--primary),#A78BFA);color:#fff;border-radius:20px 20px 0 0;padding:24px 24px 20px;position:relative;}
+.modal-flag{font-size:40px;margin-bottom:8px;}
+.modal-name{font-size:24px;font-weight:900;}
+.modal-close{position:absolute;right:16px;top:16px;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;line-height:32px;text-align:center;}
+.modal-body{padding:24px;}
+.modal-tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:20px;overflow-x:auto;}
+.modal-tab{padding:10px 16px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;}
+.modal-tab.active{color:var(--primary);border-bottom-color:var(--primary);}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.info-item{background:var(--bg);border-radius:10px;padding:12px;}
+.info-item .label{font-size:11px;color:var(--muted);margin-bottom:4px;}
+.info-item .value{font-size:13px;font-weight:700;}
+.req-list li{padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;display:flex;gap:8px;}
+.req-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+.apply-btn{display:block;background:var(--primary);color:#fff;padding:13px;border-radius:10px;font-weight:700;font-size:14px;text-align:center;margin-top:16px;}
+.apply-btn:hover{background:#6649e8;}
+.esim-card{background:var(--bg);border-radius:12px;padding:14px;margin-bottom:10px;border:1.5px solid var(--border);}
+.esim-card.best{border-color:var(--green);}
+.esim-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.esim-provider{font-weight:700;font-size:14px;}
+.esim-price{font-size:16px;font-weight:800;color:var(--primary);}
+.esim-meta{font-size:12px;color:var(--muted);}
+.ins-card{background:var(--bg);border-radius:12px;padding:14px;margin-bottom:10px;border:1.5px solid var(--border);}
+.ins-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.ins-name{font-weight:700;font-size:14px;}
+.ins-price{font-size:14px;font-weight:800;color:var(--green);}
+.ins-type{font-size:11px;color:var(--green);font-weight:600;margin-bottom:6px;}
+.ins-features{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.ins-feature{font-size:11px;background:var(--card);padding:3px 8px;border-radius:8px;border:1px solid var(--border);}
+.local-badge{display:inline-block;background:var(--green-light);color:#065F46;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+.section-sep{text-align:center;font-size:11px;color:var(--muted);margin:14px 0;letter-spacing:.05em;}
+
+/* ── CHECKLIST ── */
+.checklist-phases{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+.checklist-phase{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;}
+.phase-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.phase-icon{font-size:24px;}
+.phase-title{font-size:15px;font-weight:800;}
+.phase-count{font-size:12px;color:var(--muted);}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.checklist-item:last-child{border-bottom:none;}
+.checklist-item.checked .item-text{text-decoration:line-through;color:var(--muted);}
+.check-box{width:20px;height:20px;border-radius:6px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s;margin-top:2px;}
+.checklist-item.checked .check-box{background:var(--green);border-color:var(--green);color:#fff;}
+.item-text{font-size:13px;line-height:1.5;}
+.progress-bar-wrap{background:var(--border);border-radius:10px;height:8px;margin-bottom:24px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--green),#34D399);border-radius:10px;transition:width .4s;}
+.progress-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px;}
+.btn-reset{background:none;border:1.5px solid var(--border);padding:7px 16px;border-radius:8px;font-size:13px;color:var(--muted);cursor:pointer;}
+.btn-reset:hover{border-color:var(--red);color:var(--red);}
+
+/* ── COMPARE TABLE ── */
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{background:var(--primary);color:#fff;padding:12px 14px;text-align:left;white-space:nowrap;}
+tbody tr:nth-child(even){background:#F9FAFB;}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--primary-light);}
+.country-cell{display:flex;align-items:center;gap:8px;font-weight:700;}
+.badge-cheap{background:var(--green-light);color:#065F46;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700;}
+.badge-popular{background:var(--primary-light);color:var(--primary);font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700;}
+
+/* ── YOUTUBERS (search links) ── */
+#yt-search-cards{display:flex;flex-direction:column;gap:10px;}
+.yt-search-card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;text-decoration:none;color:inherit;transition:box-shadow .15s,border-color .15s;}
+.yt-search-card:hover{border-color:var(--primary);box-shadow:0 4px 16px rgba(99,102,241,.12);}
+.yt-search-flag{font-size:28px;flex-shrink:0;}
+.yt-search-body{flex:1;}
+.yt-search-country{font-size:15px;font-weight:800;margin-bottom:3px;}
+.yt-search-note{font-size:12px;color:var(--muted);margin-bottom:4px;}
+.yt-search-query{font-size:12px;color:var(--primary);font-weight:600;}
+.yt-search-arrow{font-size:16px;color:#FF0000;flex-shrink:0;}
+
+/* ── FAQ ── */
+.faq-list-wrap{max-width:680px;}
+.faq-item{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+.faq-q{padding:16px 18px;font-size:14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.faq-q:hover{background:var(--bg);}
+.faq-chevron{font-size:16px;color:var(--muted);transition:transform .2s;flex-shrink:0;}
+.faq-item.open .faq-chevron{transform:rotate(180deg);}
+.faq-a{display:none;padding:0 18px 16px;font-size:13px;color:var(--muted);line-height:1.8;border-top:1px solid var(--border);padding-top:12px;}
+.faq-item.open .faq-a{display:block;}
+
+/* ── BOOK (note誘導) ── */
+.book-wrap{max-width:660px;margin:0 auto;}
+.book-hero{background:linear-gradient(135deg,#1A1A2E 0%,#2D1B69 100%);border-radius:20px;padding:36px 32px;color:#fff;margin-bottom:20px;text-align:center;}
+.book-badge{display:inline-block;background:rgba(245,158,11,.2);border:1px solid var(--accent);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.1em;padding:4px 12px;border-radius:20px;margin-bottom:16px;}
+.book-title{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.35;margin-bottom:12px;}
+.book-title span{color:var(--accent);}
+.book-author{font-size:12px;opacity:.6;margin-bottom:24px;}
+.book-preview-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:16px;position:relative;}
+.book-preview-label{font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-light);display:inline-block;padding:3px 10px;border-radius:20px;margin-bottom:14px;}
+.book-preview-text{font-size:14px;line-height:2;color:#444;}
+.book-fade{position:relative;overflow:hidden;max-height:180px;}
+.book-fade::after{content:'';position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,1));}
+.book-lock{background:var(--accent-light);border:2px solid var(--accent);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px;}
+.book-lock-icon{font-size:32px;margin-bottom:10px;}
+.book-lock-title{font-size:17px;font-weight:900;margin-bottom:6px;}
+.book-lock-desc{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.8;}
+.book-contents{text-align:left;background:rgba(255,255,255,.7);border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:13px;}
+.book-contents li{padding:5px 0;border-bottom:1px solid #FDE68A;color:#555;}
+.book-contents li:last-child{border-bottom:none;}
+.book-contents li::before{content:'📌 ';}
+.btn-note{display:block;width:100%;padding:16px;background:#41C9B4;color:#fff;border-radius:12px;font-size:16px;font-weight:700;text-align:center;transition:opacity .15s;}
+.btn-note:hover{opacity:.85;}
+.book-price-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px;}
+.book-price{font-size:36px;font-weight:900;color:var(--accent);}
+.book-price-note{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* ── WISE PAGE ── */
+.wise-wrap{max-width:680px;margin:0 auto;}
+.wise-hero{background:linear-gradient(135deg,#163300 0%,#2e7d32 60%,#43a047 100%);border-radius:20px;padding:32px;color:#fff;text-align:center;margin-bottom:20px;}
+.wise-logo{font-size:36px;font-weight:900;letter-spacing:-1px;margin-bottom:6px;}
+.wise-logo span{color:#9dff00;}
+.wise-tagline{font-size:14px;opacity:.85;margin-bottom:18px;}
+.wise-badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;}
+.wise-section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:14px;}
+.wise-section-title{font-size:15px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.wise-steps{counter-reset:step;}
+.wise-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.wise-step:last-child{border-bottom:none;padding-bottom:0;}
+.wise-step-num{width:28px;height:28px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;margin-top:1px;}
+.wise-step-body{flex:1;}
+.wise-step-title{font-size:14px;font-weight:700;margin-bottom:3px;}
+.wise-step-desc{font-size:12px;color:var(--muted);line-height:1.7;}
+.wise-caution-list li{padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:1.7;padding-left:20px;position:relative;}
+.wise-caution-list li:last-child{border-bottom:none;}
+.wise-caution-list li::before{content:'⚠️';position:absolute;left:0;font-size:12px;}
+.wise-coupon{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px dashed #22c55e;border-radius:16px;padding:24px;text-align:center;margin-bottom:14px;}
+.wise-coupon-label{font-size:11px;font-weight:700;color:#16a34a;letter-spacing:.1em;margin-bottom:8px;}
+.wise-coupon-title{font-size:17px;font-weight:900;margin-bottom:6px;color:#15803d;}
+.wise-coupon-desc{font-size:12px;color:#555;margin-bottom:16px;line-height:1.7;}
+.btn-wise{display:block;padding:15px;background:linear-gradient(135deg,#163300,#2e7d32);color:#fff;border-radius:12px;font-size:15px;font-weight:700;text-align:center;transition:opacity .15s;}
+.btn-wise:hover{opacity:.85;}
+
+/* ── ABOUT (ホーム) ── */
+.about-strip{background:var(--primary-light);border:1px solid var(--border);border-radius:16px;padding:24px 28px;display:flex;align-items:center;gap:20px;margin-top:8px;}
+.about-avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;flex-shrink:0;border:3px solid var(--primary);}
+.about-body{flex:1;}
+.about-name{font-size:15px;font-weight:800;margin-bottom:4px;}
+.about-desc{font-size:13px;color:var(--muted);line-height:1.75;}
+@media(max-width:520px){.about-strip{flex-direction:column;text-align:center;}}
+
+/* ── BUTTONS ── */
+.btn-outline{display:inline-block;border:2px solid var(--primary);color:var(--primary);padding:10px 22px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;background:transparent;}
+.btn-outline:hover{background:var(--primary-light);}
+.mt-4{margin-top:16px;}.mt-6{margin-top:24px;}.mt-8{margin-top:32px;}
+
+
+/* ── COST CALCULATOR ── */
+.calc-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:32px;}
+.calc-title{font-size:17px;font-weight:800;margin-bottom:4px;}
+.calc-sub{font-size:13px;color:var(--muted);margin-bottom:20px;}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:20px;}
+.calc-field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.calc-field select,.calc-field input[type=range]{width:100%;}
+.calc-field select{padding:8px 10px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;background:var(--card);color:var(--text);}
+.calc-slider-val{font-size:14px;font-weight:800;color:var(--primary);margin-top:4px;}
+.calc-result{background:linear-gradient(135deg,var(--primary),#A78BFA);color:#fff;border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+.calc-res-item{background:rgba(255,255,255,.15);border-radius:8px;padding:12px;}
+.calc-res-label{font-size:11px;opacity:.8;margin-bottom:4px;}
+.calc-res-val{font-size:18px;font-weight:900;}
+.calc-total{grid-column:1/-1;background:rgba(255,255,255,.25);border-radius:8px;padding:14px;display:flex;justify-content:space-between;align-items:center;}
+.calc-total-label{font-size:14px;font-weight:700;}
+.calc-total-val{font-size:26px;font-weight:900;}
+.calc-note{font-size:11px;color:var(--muted);margin-top:10px;}
+/* ── LOCAL INFO ── */
+.local-info-section{margin-top:4px;}
+.local-cat{margin-bottom:16px;}
+.local-cat-title{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.05em;margin-bottom:8px;text-transform:uppercase;}
+.local-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);}
+.local-item:last-child{border-bottom:none;}
+.local-item-icon{font-size:18px;flex-shrink:0;width:24px;text-align:center;}
+.local-item-body{flex:1;}
+.local-item-name{font-size:13px;font-weight:700;}
+.local-item-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px;}
+.local-item-city{font-size:11px;background:var(--primary-light);color:var(--primary);padding:2px 6px;border-radius:6px;margin-left:6px;}
+.local-tips{background:var(--accent-light);border-radius:10px;padding:12px 14px;margin-top:8px;}
+.local-tips-title{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:6px;}
+.local-tip-item{font-size:12px;color:#555;line-height:1.7;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:680px){
+  .main-nav{display:none;}
+  .hamburger{display:block;}
+  .hero{padding:48px 16px 40px;}
+  .section{padding:36px 0;}
+  .info-grid{grid-template-columns:1fr;}
+  .modal-overlay{padding:0;}
+  .modal{border-radius:0;min-height:100vh;}
+  .modal-close{top:12px;right:12px;}
+  .zine-feats{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo" onclick="goPage('home')">
+      <span class="logo-main">Working Holiday PICKS</span>
+    </div>
+    <nav class="main-nav">
+      <span class="nav-link active" id="nl-home" onclick="goPage('home')">ホーム</span>
+      <span class="nav-link" id="nl-roadmap" onclick="goPage('roadmap')">準備ロードマップ</span>
+      <span class="nav-link" id="nl-countries" onclick="goPage('countries')">国別ガイド</span>
+      <span class="nav-link" id="nl-checklist" onclick="goPage('checklist')">チェックリスト</span>
+      <span class="nav-link" id="nl-compare" onclick="goPage('compare')">費用比較</span>
+      <span class="nav-link" id="nl-wise" onclick="goPage('wise')">WISE送金</span>
+    </nav>
+    <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <span class="nav-link" onclick="goPage('home');closeMobileMenu()">ホーム</span>
+    <span class="nav-link" onclick="goPage('roadmap');closeMobileMenu()">準備ロードマップ</span>
+    <span class="nav-link" onclick="goPage('countries');closeMobileMenu()">国別ガイド</span>
+    <span class="nav-link" onclick="goPage('checklist');closeMobileMenu()">チェックリスト</span>
+    <span class="nav-link" onclick="goPage('compare');closeMobileMenu()">費用比較</span>
+    <span class="nav-link" onclick="goPage('wise');closeMobileMenu()">WISE送金</span>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PAGE: HOME                            -->
+<!-- ══════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-flags">🇦🇺 🇨🇦 🇳🇿 🇬🇧 🇩🇪 🇫🇷 🇰🇷 🇹🇼</div>
+    <h1 class="hero-title">エージェント不要。<br>自分一人でワーホリへ。</h1>
+    <p class="hero-sub">ビザ申請から現地の仕事探し・住居確保まで、日本人が申請できる全31カ国のワーキングホリデー情報を一ヶ所に集約。エージェント費用（最大30万円）を節約しよう。</p>
+    <div class="hero-pill">🎉 全コンテンツ無料 · 登録不要</div>
+    <div class="hero-btns">
+      <button class="btn-hero btn-hero-primary" onclick="goPage('roadmap')">準備の始め方 →</button>
+      <button class="btn-hero btn-hero-secondary" onclick="goPage('countries')">国を選ぶ →</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stat-strip">
+      <div class="stat-item"><div class="stat-num">31</div><div class="stat-label">対応カ国</div></div>
+      <div class="stat-item"><div class="stat-num">¥0</div><div class="stat-label">エージェント費用</div></div>
+      <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">準備ステップ</div></div>
+      <div class="stat-item"><div class="stat-num">最大30万</div><div class="stat-label">節約できる目安</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">このサイトでできること</div>
+        <div class="section-sub">ワーホリに必要な情報をすべて無料で提供しています</div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card" onclick="goPage('roadmap')">
+          <div class="feature-icon">🗺️</div>
+          <div class="feature-name">準備ロードマップ</div>
+          <div class="feature-desc">12ヶ月前〜現地生活まで、エージェントなしで完結できる12ステップを時系列で整理</div>
+        </div>
+        <div class="feature-card" onclick="goPage('countries')">
+          <div class="feature-icon">🌏</div>
+          <div class="feature-name">国別ガイド（31カ国）</div>
+          <div class="feature-desc">AU・CA・NZ・UK等全31カ国の費用・条件・申請リンク。地域フィルターで絞り込み可能</div>
+        </div>
+        <div class="feature-card" onclick="goPage('checklist')">
+          <div class="feature-icon">✅</div>
+          <div class="feature-name">出発チェックリスト</div>
+          <div class="feature-desc">クリックでチェックできる出発前の全手順リスト。進捗バーで状況を確認</div>
+        </div>
+        <div class="feature-card" onclick="goPage('compare')">
+          <div class="feature-icon">📊</div>
+          <div class="feature-name">国別費用比較表</div>
+          <div class="feature-desc">ビザ費用・渡航費・月生活費・最低賃金を全31カ国で一覧比較</div>
+        </div>
+        <div class="feature-card" onclick="goPage('compare')">
+          <div class="feature-icon">📺</div>
+          <div class="feature-name">ワーホリYouTuber</div>
+          <div class="feature-desc">参考にすべきチャンネルと国別の検索キーワードを厳選して紹介</div>
+        </div>
+        <div class="feature-card" onclick="goPage('wise')">
+          <div class="feature-icon">💸</div>
+          <div class="feature-name">WISE海外送金</div>
+          <div class="feature-desc">ワーホリ中の給与受け取り・日本への送金に必須。登録方法・注意点・紹介コードまとめ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- アバウト -->
+    <div class="section">
+      <div class="about-strip">
+        <div class="about-avatar"><img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;" alt="YURI TABI"></div>
+        <div class="about-body">
+          <div class="about-name">YURI TABI について</div>
+          <div class="about-desc">このサイトは、エージェントなしで一人でワーホリを経験した20代女子 <strong>YURI TABI</strong> が作成したワーホリ特化サイトです。現地でのリアルな体験をもとに、ビザ申請から仕事・生活まで全31カ国の情報をまとめています。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">よくある質問（FAQ）</div>
+        <div class="section-sub">ワーホリ前に気になる疑問に答えます</div>
+      </div>
+      <div class="faq-list-wrap" id="home-faq"></div>
+      <div class="mt-6">
+        <button class="btn-outline" onclick="goPage('compare')">費用比較・YouTube情報も見る →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PAGE: ROADMAP                         -->
+<!-- ══════════════════════════════════════ -->
+<div id="page-roadmap" class="page">
+  <div class="container">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">🗺️ 準備ロードマップ（12ステップ）</div>
+        <div class="section-sub">12ヶ月前から渡航・現地生活まで、エージェントなしで完結できる手順を時系列で整理しました</div>
+      </div>
+      <div class="roadmap-grid" id="roadmap-container"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PAGE: COUNTRIES                       -->
+<!-- ══════════════════════════════════════ -->
+<div id="page-countries" class="page">
+  <div class="container">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">🌏 国別ガイド（全31カ国）</div>
+        <div class="section-sub">日本人が申請できる全31カ国。費用・条件・申請リンク付き。カードをクリックして詳細を確認</div>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCountries('all',this)">すべて（31カ国）</button>
+        <button class="filter-btn" onclick="filterCountries('oceania',this)">🌊 オセアニア</button>
+        <button class="filter-btn" onclick="filterCountries('europe',this)">🏰 ヨーロッパ</button>
+        <button class="filter-btn" onclick="filterCountries('asia',this)">🏯 アジア</button>
+        <button class="filter-btn" onclick="filterCountries('latin',this)">🌎 南米</button>
+        <button class="filter-btn" onclick="filterCountries('north',this)">🍁 北米</button>
+      </div>
+      <div class="country-grid" id="country-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PAGE: CHECKLIST                       -->
+<!-- ══════════════════════════════════════ -->
+<div id="page-checklist" class="page">
+  <div class="container">
+    <div class="section">
+      <div class="section-header flex-between">
+        <div>
+          <div class="section-title">✅ 出発前チェックリスト</div>
+          <div class="section-sub">クリックでチェック。ブラウザに自動保存されます</div>
+        </div>
+        <button class="btn-reset" onclick="resetChecklist()">リセット</button>
+      </div>
+      <div class="progress-label">
+        <span id="progress-text">0 / 0 完了</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="checklist-phases" id="checklist-container"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PAGE: COMPARE                         -->
+<!-- ══════════════════════════════════════ -->
+<div id="page-compare" class="page">
+  <div class="container">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">📊 国別費用比較表</div>
+        <div class="section-sub">全31カ国のビザ費用・渡航費・月生活費・最低賃金を一覧で比較（2025〜2026年データ）</div>
+      </div>
+
+      <!-- COST CALCULATOR -->
+      <div class="calc-wrap">
+        <div class="calc-title">🧮 渡航費・生活費 概算計算ツール</div>
+        <div class="calc-sub">国・期間・ライフスタイルを選ぶと、必要な予算の目安が計算されます</div>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>🌏 渡航先</label>
+            <select id="calc-country" onchange="calcUpdate()">
+              <option value="au">🇦🇺 オーストラリア</option>
+              <option value="ca">🇨🇦 カナダ</option>
+              <option value="nz">🇳🇿 ニュージーランド</option>
+              <option value="uk">🇬🇧 イギリス</option>
+              <option value="ie">🇮🇪 アイルランド</option>
+              <option value="de">🇩🇪 ドイツ</option>
+              <option value="fr">🇫🇷 フランス</option>
+              <option value="pt">🇵🇹 ポルトガル</option>
+              <option value="es">🇪🇸 スペイン</option>
+              <option value="nl">🇳🇱 オランダ</option>
+              <option value="kr">🇰🇷 韓国</option>
+              <option value="tw">🇹🇼 台湾</option>
+              <option value="hk">🇭🇰 香港</option>
+              <option value="ar">🇦🇷 アルゼンチン</option>
+              <option value="cl">🇨🇱 チリ</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>📅 滞在期間</label>
+            <input type="range" id="calc-months" min="1" max="12" value="6" oninput="calcUpdate()">
+            <div class="calc-slider-val" id="calc-months-val">6ヶ月</div>
+          </div>
+          <div class="calc-field">
+            <label>🏠 ライフスタイル</label>
+            <select id="calc-style" onchange="calcUpdate()">
+              <option value="budget">節約（シェアハウス・自炊）</option>
+              <option value="standard" selected>標準（バランス型）</option>
+              <option value="comfort">快適（プライベート部屋）</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>✈️ 出発地</label>
+            <select id="calc-origin" onchange="calcUpdate()">
+              <option value="tokyo">東京</option>
+              <option value="osaka">大阪</option>
+              <option value="fukuoka">福岡</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result" id="calc-result">
+          <!-- JS fills this -->
+        </div>
+        <p class="calc-note">※概算目安です。為替レート・物価変動により実際の費用は異なります。航空券は片道。保険は日本加入の海外旅行保険を想定。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>国</th>
+              <th>ビザ費用</th>
+              <th>渡航費（片道目安）</th>
+              <th>月生活費（目安）</th>
+              <th>最低賃金</th>
+              <th>最長滞在</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px;">※為替は目安。ビザ費用は2024〜2025年時点の参考値。最新情報は各国大使館公式サイトでご確認ください。</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">📺 今まさにワーホリ中の人を見つける</div>
+        <div class="section-sub">検索結果には最新のvlogや体験談が並びます。気になる国をクリックしてYouTubeで検索してみてください</div>
+      </div>
+      <div id="yt-search-cards"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- PAGE: WISE                            -->
+<!-- ══════════════════════════════════════ -->
+<div id="page-wise" class="page">
+  <div class="container">
+    <div class="section">
+      <div class="wise-wrap">
+
+        <!-- ヒーロー -->
+        <div class="wise-hero">
+          <div class="wise-logo">Wi<span>se</span></div>
+          <div class="wise-tagline">ワーホリ中の送金・給与受取はこれ一択</div>
+          <div class="wise-badge">✅ YURI TABI使用中・おすすめNo.1</div>
+        </div>
+
+        <!-- WISEとは -->
+        <div class="wise-section">
+          <div class="wise-section-title">💡 WISEってなに？</div>
+          <p style="font-size:13px;color:#444;line-height:1.9;">
+            WISEは<strong>世界中で使える海外送金・多通貨口座サービス</strong>です。ワーホリ中に渡航先の現地口座（オーストラリアならAUD、カナダならCAD、イギリスならGBPなど）を持てるので、<strong>現地での給与受取・日本への送金</strong>がとても安く簡単にできます。銀行の国際送金に比べて手数料が大幅に安く、為替レートも良心的。ワーホリ経験者の多くが利用しています。
+          </p>
+        </div>
+
+        <!-- 登録方法 -->
+        <div class="wise-section">
+          <div class="wise-section-title">📋 登録方法（5ステップ）</div>
+          <div class="wise-steps">
+            <div class="wise-step">
+              <div class="wise-step-num">1</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">下の紹介リンクからWISEにアクセス</div>
+                <div class="wise-step-desc">紹介リンクから登録すると【無料カードまたは最大75,000 JPYまでの送金に使える手数料無料クーポン】がもらえます</div>
+              </div>
+            </div>
+            <div class="wise-step">
+              <div class="wise-step-num">2</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">メールアドレスまたはGoogleアカウントで登録</div>
+                <div class="wise-step-desc">名前・住所・生年月日を入力。日本語対応済みで簡単です</div>
+              </div>
+            </div>
+            <div class="wise-step">
+              <div class="wise-step-num">3</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">本人確認（パスポートまたはマイナンバーカード）</div>
+                <div class="wise-step-desc">スマホで書類を撮影してアップロード。審査は通常1〜2営業日</div>
+              </div>
+            </div>
+            <div class="wise-step">
+              <div class="wise-step-num">4</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">渡航先の現地通貨口座を開設</div>
+                <div class="wise-step-desc">行き先に合わせた通貨（AUD・CAD・GBP・NZDなど）の口座番号が発行され、そのまま給与受取先として使えます</div>
+              </div>
+            </div>
+            <div class="wise-step">
+              <div class="wise-step-num">5</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">（任意）WISEデビットカードを申請</div>
+                <div class="wise-step-desc">現地でのショッピングや引き出しに便利。カード到着まで1〜2週間かかるので渡航前に申請がおすすめ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 注意点 -->
+        <div class="wise-section">
+          <div class="wise-section-title">⚠️ 注意点</div>
+          <ul class="wise-caution-list">
+            <li>本人確認審査に時間がかかることがあるため、<strong>渡航前に登録しておく</strong>のがおすすめ</li>
+            <li>デビットカードは届くまで1〜2週間かかります。早めに申請を</li>
+            <li>日本の銀行口座への送金は「JPY口座」から振込。送金額・手数料を事前に確認しましょう</li>
+            <li>大きな金額を動かす前に少額でテスト送金するのが安心</li>
+            <li>為替レートは変動するため、レートが良いタイミングで送金するのがベスト</li>
+          </ul>
+        </div>
+
+        <!-- 送金手順 -->
+        <div class="wise-section">
+          <div class="wise-section-title">💴 日本円を外貨に換える手順</div>
+          <div class="wise-steps">
+            <div class="wise-step">
+              <div class="wise-step-num">1</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">WISEアプリを開き「送金」または「両替」をタップ</div>
+                <div class="wise-step-desc">送金元を「JPY（日本円）」、送金先を渡航先の通貨（例：AUD・CAD・GBPなど）に設定する</div>
+              </div>
+            </div>
+            <div class="wise-step">
+              <div class="wise-step-num">2</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">金額を入力してレートを確認</div>
+                <div class="wise-step-desc">手数料込みの実質レートがリアルタイムで表示される。銀行の両替より有利なことが多い</div>
+              </div>
+            </div>
+            <div class="wise-step">
+              <div class="wise-step-num">3</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">日本の銀行口座からWISEに入金（銀行振込）</div>
+                <div class="wise-step-desc">WISEが指定する振込先口座（国内銀行）に日本円を振り込む。着金まで通常数時間〜1営業日</div>
+              </div>
+            </div>
+            <div class="wise-step">
+              <div class="wise-step-num">4</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">入金確認後、自動で外貨に両替される</div>
+                <div class="wise-step-desc">WISE内の外貨残高に反映される。そのままデビットカードで使ったり、現地ATMで引き出せる</div>
+              </div>
+            </div>
+            <div class="wise-step">
+              <div class="wise-step-num">5</div>
+              <div class="wise-step-body">
+                <div class="wise-step-title">（逆送金）現地で稼いだ外貨を日本円に戻すには</div>
+                <div class="wise-step-desc">WISE内で外貨→JPYに両替 → 日本の銀行口座宛てに送金。手数料は金額の約0.5〜1%程度</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 紹介クーポン -->
+        <div class="wise-coupon">
+          <div class="wise-coupon-label">🎁 YURI TABIの紹介リンク</div>
+          <div class="wise-coupon-title">【特典】無料カードまたは最大75,000 JPYまでの<br>送金に使える手数料無料クーポン</div>
+          <a class="btn-wise" href="https://wise.com/invite/ihpc/yurieo27" target="_blank" rel="noopener">
+            詳しくはこちら →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── COUNTRY DETAIL MODAL ── -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════════════
+
+const COUNTRIES = [
+  {
+    id:'au',flag:'🇦🇺',name:'オーストラリア',region:'oceania',
+    tags:['英語圏','人気No.1','農業で2年目可'],tagClass:['tag-pop','tag-pop','tag-work'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月（ファームワーク等で2・3年目延長可）',fee:'AUD 635（約¥65,000）',method:'オンライン申請',link:'https://immi.homeaffairs.gov.au/what-we-do/whm-program/working-holiday-maker'},
+    stats:{rate:'1 AUD ≈ ¥102',rent:'AUD 800〜1,500/月',wage:'AUD 24.10/時（約¥2,460）',costPerMonth:'¥17〜22万'},
+    requirements:['パスポート有効残存1年以上','往復航空券または購入資金','生活費AUD5,000以上','健康状態良好'],
+    overview:'ワーホリの定番。最低賃金が高く貯金しやすい。農業・ファームで88日働くと2年目ビザ、さらに179日で3年目ビザ取得が可能。英語圏なので語学力も伸びやすい。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,100',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,000〜/月',coverage:'海外旅行保険',features:['疾病治療','緊急搬送','賠償責任'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-03',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ（417）申請料金：AUD$670（2024年改定）',source:'豪州移民局（Home Affairs）',link:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417'},
+    {date:'2024-07',tag:'最賃',tagClass:'tag-work',text:'最低賃金AUD$24.10/時に引き上げ（2024年7月1日〜）',source:'Fair Work Commission',link:'https://www.fairwork.gov.au/pay-and-wages/minimum-wages'},
+    {date:'2024-01',tag:'農業延長',tagClass:'tag-pop',text:'農業・漁業など地方就労で滞在延長が可能（セカンド・サードビザ取得の条件）',source:'豪州移民局（Home Affairs）',link:'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417'}
+  ]
+  },
+  {
+    id:'ca',flag:'🇨🇦',name:'カナダ',region:'north',
+    tags:['英語・仏語圏','最長24ヶ月','IEC抽選制'],tagClass:['tag-lang','tag-work','tag-cost'],
+    visa:{age:'18〜30歳',duration:'最長24ヶ月',fee:'CAD 241（約¥26,000）＋生体認証費用',method:'IEC（国際経験カナダ）抽選プログラム',link:'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec.html'},
+    stats:{rate:'1 CAD ≈ ¥108',rent:'CAD 1,200〜2,000/月',wage:'CAD 15〜17/時（州により異なる）',costPerMonth:'¥18〜26万'},
+    requirements:['パスポート有効残存2年以上','医療保険への加入','生活費CAD2,500以上','IEC抽選（プール参加→招待状）'],
+    overview:'最長24ヶ月の英語圏。抽選制（IEC）で申請。英語・フランス語どちらも活かせる。バンクーバー・トロント・モントリオールが人気都市。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,200',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,500〜/月',coverage:'海外旅行保険',features:['疾病治療','緊急搬送'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'IEC ワーホリ申請費：CAD$161＋就労許可保持者手数料CAD$100（合計約CAD$261）',source:'カナダ移民局（IRCC）',link:'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec.html'},
+    {date:'2024-01',tag:'滞在',tagClass:'tag-pop',text:'Young Workers カテゴリーで最長24ヶ月滞在可能',source:'カナダ移民局（IRCC）',link:'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/about.html'},
+    {date:'2024-01',tag:'抽選',tagClass:'tag-pop',text:'IECプールに登録後、招待状（ITA）が届いたタイミングで申請。定員に達すると締切',source:'カナダ移民局（IRCC）',link:'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/iec/getting-started.html'}
+  ]
+  },
+  {
+    id:'nz',flag:'🇳🇿',name:'ニュージーランド',region:'oceania',
+    tags:['英語圏','自然豊か','取りやすい'],tagClass:['tag-lang','tag-work','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'NZD 211（約¥19,000）',method:'オンライン申請',link:'https://www.immigration.govt.nz/new-zealand-visas/visas/visa/working-holiday-visa-japan'},
+    stats:{rate:'1 NZD ≈ ¥90',rent:'NZD 1,000〜1,600/月',wage:'NZD 23.15/時（約¥2,080）',costPerMonth:'¥14〜18万'},
+    requirements:['パスポート有効残存1年以上','往復航空券購入資金NZD4,200以上'],
+    overview:'オーストラリアより物価が低め。農業・観光業での就労が多い。小規模な国なので移動しやすい。自然が圧倒的に美しく、英語圏で語学力も伸ばせる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療','緊急搬送'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2024-10',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金がNZD$455に値上げ（2024年10月1日〜）',source:'NZ移民局（Immigration NZ）',link:'https://www.immigration.govt.nz/new-zealand-visas/visas/visa/working-holiday-visa'},
+    {date:'2024-04',tag:'最賃',tagClass:'tag-work',text:'最低賃金NZD$23.15/時に改定（2024年4月〜）',source:'NZ Employment NZ',link:'https://www.employment.govt.nz/starting-employment/pay/minimum-wage/'},
+    {date:'2024-01',tag:'複数入国',tagClass:'tag-pop',text:'複数回・非連続の入国が可能。合計23ヶ月まで滞在できる仕組みに',source:'NZ移民局（Immigration NZ）',link:'https://www.immigration.govt.nz/new-zealand-visas/visas/visa/working-holiday-visa'}
+  ]
+  },
+  {
+    id:'uk',flag:'🇬🇧',name:'イギリス',region:'europe',
+    tags:['英語圏','最長24ヶ月','IHS追加費用あり'],tagClass:['tag-lang','tag-work','tag-cost'],
+    visa:{age:'18〜30歳',duration:'最長24ヶ月',fee:'£298＋IHS £1,035（合計約¥210,000）',method:'Youth Mobility Scheme・オンライン申請',link:'https://www.gov.uk/youth-mobility'},
+    stats:{rate:'1 GBP ≈ ¥193',rent:'£900〜1,800/月（ロンドン）',wage:'£11.44/時（約¥2,210）',costPerMonth:'¥22〜35万'},
+    requirements:['パスポート有効残存2年以上','預金£2,530以上','IHS費用の事前支払い','過去のYMS利用がないこと'],
+    overview:'英語圏・最長24ヶ月。IHS（国民保健サービス）費用が高いがNHSが利用できる。ロンドンは物価高だが給料も高め。地方都市（エジンバラ・マンチェスター）は生活費が安い。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,300',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥7,000〜/月',coverage:'海外旅行保険',features:['疾病治療','緊急搬送'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2024-04',tag:'バロット廃止',tagClass:'tag-pop',text:'日本人向けYMS（ユース・モビリティ・スキーム）の抽選（バロット）制が廃止。先着順に変更（2024年4月〜）',source:'UK Visas and Immigration',link:'https://www.gov.uk/youth-mobility'},
+    {date:'2024-01',tag:'年間枠',tagClass:'tag-pop',text:'日本人向け年間割当：6,000名（2024年）',source:'UK Visas and Immigration',link:'https://www.gov.uk/youth-mobility'},
+    {date:'2024-04',tag:'最賃',tagClass:'tag-work',text:'National Living Wage £11.44/時（2024年4月〜）',source:'UK政府',link:'https://www.gov.uk/national-minimum-wage-rates'}
+  ]
+  },
+  {
+    id:'ie',flag:'🇮🇪',name:'アイルランド',region:'europe',
+    tags:['英語圏','EU拠点に便利','首都ダブリン'],tagClass:['tag-lang','tag-work','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€185（約¥30,000）',method:'オンライン申請',link:'https://www.irishimmigration.ie/'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€1,400〜2,200/月（ダブリン）',wage:'€12.70/時（約¥2,080）',costPerMonth:'¥18〜25万'},
+    requirements:['パスポート有効残存1年以上','往復航空券購入資金','健康保険加入証明'],
+    overview:'英語圏でEU内最西端。IT企業が集まるダブリンでは英語を活かした仕事が豊富。ロンドンへのアクセスも便利。ただしダブリンの家賃は近年かなり高騰している。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,100',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'Working Holiday Authorisation（WHA）申請料金：€100',source:'アイルランド外務省',link:'https://www.ireland.ie/en/dfa/visas/working-holiday-programmes/'},
+    {date:'2024-01',tag:'最賃',tagClass:'tag-work',text:'最低賃金€12.70/時（2024年1月〜）',source:'アイルランド政府',link:'https://www.gov.ie/en/publication/544356-minimum-wage/'},
+    {date:'2024-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・年齢制限18〜30歳',source:'アイルランド外務省',link:'https://www.ireland.ie/en/dfa/visas/working-holiday-programmes/'}
+  ]
+  },
+  {
+    id:'de',flag:'🇩🇪',name:'ドイツ',region:'europe',
+    tags:['35歳まで可','ビザ費用安い','EU自由移動'],tagClass:['tag-work','tag-cost','tag-pop'],
+    visa:{age:'18〜35歳',duration:'最長12ヶ月',fee:'€75（約¥12,000）',method:'在日ドイツ大使館窓口申請',link:'https://japan.diplo.de/ja-ja'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€600〜1,200/月',wage:'€12.41/時（約¥2,040）',costPerMonth:'¥13〜20万'},
+    requirements:['パスポート有効残存1年以上','生活費€2,000相当','健康保険加入証明','申請理由書'],
+    overview:'ビザ費用が安くヨーロッパ最大の経済圏。ベルリン・ミュンヘン・ハンブルクが人気。ドイツ語が必要な職場が多いが英語のみで働ける環境も増加中。EU内旅行の拠点にも最適。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,000〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'2回目OK',tagClass:'tag-pop',text:'2025年1月より、一定条件を満たす場合に2回目のワーホリビザ申請が可能になった',source:'在日ドイツ大使館',link:'https://japan.diplo.de/ja-ja/themen/visum/'},
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ（Visum zur Arbeitssuche）申請料金：€75',source:'在日ドイツ大使館',link:'https://japan.diplo.de/ja-ja/themen/visum/'},
+    {date:'2024-01',tag:'最賃',tagClass:'tag-work',text:'最低賃金€12.41/時（2024年）',source:'ドイツ連邦政府',link:'https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html'}
+  ]
+  },
+  {
+    id:'fr',flag:'🇫🇷',name:'フランス',region:'europe',
+    tags:['ビザ費用最安クラス','フランス語環境','文化的刺激大'],tagClass:['tag-cost','tag-lang','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€50（約¥8,000）',method:'在日フランス大使館申請',link:'https://jp.ambafrance.org/'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€700〜1,600/月',wage:'SMIC €11.65/時（約¥1,910）',costPerMonth:'¥15〜22万'},
+    requirements:['パスポート有効残存1年以上','生活費€3,000以上','民間健康保険加入証明','往復航空券または購入資金'],
+    overview:'ビザ費用が安く、欧州生活を体験したい人に人気。観光業・農業では働きやすい。パリ郊外・地方都市なら物価も手頃。フランス語の基礎があると仕事の幅が広がる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,000〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'PVT（ビザ・バカンス・トラバイユ）申請料金：€99',source:'在日フランス大使館',link:'https://jp.ambafrance.org/'},
+    {date:'2024-01',tag:'年齢拡大',tagClass:'tag-pop',text:'年齢制限が35歳未満まで拡大（2024年〜）。より多くの人が申請可能に',source:'在日フランス大使館',link:'https://jp.ambafrance.org/'},
+    {date:'2024-01',tag:'最賃',tagClass:'tag-work',text:'SMIC（最低賃金）€11.65/時（2024年）',source:'フランス政府',link:'https://www.service-public.fr/particuliers/vosdroits/F2354'}
+  ]
+  },
+  {
+    id:'pt',flag:'🇵🇹',name:'ポルトガル',region:'europe',
+    tags:['物価安い','英語通じやすい','35歳まで可'],tagClass:['tag-cost','tag-lang','tag-work'],
+    visa:{age:'18〜35歳',duration:'最長12ヶ月',fee:'約€90（約¥14,800）',method:'在日ポルトガル大使館申請',link:'https://tokyo.embaixadaportugal.pt/'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€500〜1,000/月（リスボン）',wage:'€820/月（最低賃金）',costPerMonth:'¥10〜16万'},
+    requirements:['パスポート有効残存1年以上','生活費証明（残高証明等）','健康保険加入証明','犯罪経歴証明書'],
+    overview:'EU内で物価が安いクラス。リスボン・ポルトは英語が通じやすく住みやすい。IT・観光業が盛んで英語話者の求人も増加。EU拠点として周辺国への旅行も便利。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€90（Working Holiday Authorisation）',source:'在日ポルトガル領事館',link:'https://www.cgtokyoportugal.jp/'},
+    {date:'2024-01',tag:'最賃',tagClass:'tag-work',text:'最低賃金€820/月（2024年）',source:'ポルトガル政府',link:'https://www.portugal.gov.pt/'},
+    {date:'2024-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜35歳まで申請可能',source:'在日ポルトガル領事館',link:'https://www.cgtokyoportugal.jp/'}
+  ]
+  },
+  {
+    id:'kr',flag:'🇰🇷',name:'韓国',region:'asia',
+    tags:['ビザ費用激安','近距離','日本語OKな職場も'],tagClass:['tag-cost','tag-pop','tag-lang'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'₩60,000（約¥7,000）',method:'在日韓国大使館・領事館窓口',link:'https://overseas.mofa.go.kr/jp-ja/'},
+    stats:{rate:'1 KRW ≈ ¥0.11',rent:'₩500,000〜900,000/月',wage:'₩9,860/時（約¥1,090）',costPerMonth:'¥10〜15万'},
+    requirements:['パスポート有効残存1年以上','滞在費₩1,000,000以上','往復航空券'],
+    overview:'日本から最も近いワーホリ先。ビザ費用が格安。日本食レストランや観光業では日本語話者の需要あり。韓国語が話せると仕事の幅がさらに広がる。K-pop・文化に興味があれば楽しい選択肢。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥900',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,000〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'最賃',tagClass:'tag-work',text:'最低賃金₩10,030/時（2025年）に引き上げ',source:'韓国雇用労働部',link:'https://www.moel.go.kr/'},
+    {date:'2024-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：無料（日韓協定による）',source:'在日韓国大使館',link:'https://overseas.mofa.go.kr/jp-ja/'},
+    {date:'2024-01',tag:'年間枠',tagClass:'tag-pop',text:'日本人向け年間割当：10,000名',source:'在日韓国大使館',link:'https://overseas.mofa.go.kr/jp-ja/'}
+  ]
+  },
+  {
+    id:'tw',flag:'🇹🇼',name:'台湾',region:'asia',
+    tags:['ビザ費用安い','漢字で読みやすい','物価安'],tagClass:['tag-cost','tag-lang','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'TWD 1,000（約¥5,000）',method:'台北駐日経済文化代表処',link:'https://www.roc-taiwan.org/jp/'},
+    stats:{rate:'1 TWD ≈ ¥4.8',rent:'TWD 8,000〜18,000/月',wage:'TWD 176/時（約¥845）',costPerMonth:'¥9〜14万'},
+    requirements:['パスポート有効残存1年以上','往復航空券','生活費TWD60,000以上'],
+    overview:'近距離・低コストのワーホリ先。漢字文化で日本人が親しみやすい。台北は生活利便性が高く、日本語が通じる職場も多い。物価が安く節約しながら滞在できる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥850',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,000〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2024-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：NTD$3,600',source:'台湾外交部（BOCA）',link:'https://www.boca.gov.tw/'},
+    {date:'2024-03',tag:'最賃',tagClass:'tag-work',text:'最低賃金TWD$183/時（2024年3月〜）',source:'台湾労働部',link:'https://www.mol.gov.tw/'},
+    {date:'2024-01',tag:'年間枠',tagClass:'tag-pop',text:'日本人向け年間割当：10,000名',source:'台湾外交部（BOCA）',link:'https://www.boca.gov.tw/'}
+  ]
+  },
+  {
+    id:'ar',flag:'🇦🇷',name:'アルゼンチン',region:'latin',
+    tags:['南米最大規模','スペイン語圏','費用激安'],tagClass:['tag-cost','tag-lang','tag-work'],
+    visa:{age:'18〜35歳',duration:'最長12ヶ月',fee:'ほぼ無料（手数料のみ）',method:'在日アルゼンチン大使館',link:'https://ejapon.cancilleria.gob.ar/'},
+    stats:{rate:'1 ARS ≈ ¥0.15（変動大）',rent:'ARS 150,000〜350,000/月',wage:'高インフレで変動が激しい',costPerMonth:'¥6〜12万（為替次第）'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明','往復航空券'],
+    overview:'南米最大のスペイン語ワーホリ先。ビザ費用が格安。アルゼンチンペソは高インフレで為替が不安定なため、USドルやWiseでの資金管理が必須。ブエノスアイレスは「南米のパリ」と呼ばれる文化的な都市。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,500',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療','緊急搬送'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'注意',tagClass:'tag-cost',text:'ペソの急激なインフレに注意。USD現金・Wise活用を強く推奨',source:'外務省 海外安全情報',link:'https://www.anzen.mofa.go.jp/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日アルゼンチン大使館',link:'https://ejapon.cancilleria.gob.ar/'},
+    {date:'2024-01',tag:'情報',tagClass:'tag-pop',text:'ブエノスアイレスは「南米のパリ」。文化・芸術が豊か',source:'アルゼンチン観光局',link:'https://ejapon.cancilleria.gob.ar/'}
+  ]
+  },
+  {
+    id:'cl',flag:'🇨🇱',name:'チリ',region:'latin',
+    tags:['南米最安定','スペイン語圏','自然が豊か'],tagClass:['tag-cost','tag-lang','tag-work'],
+    visa:{age:'18〜35歳',duration:'最長12ヶ月',fee:'無料',method:'在日チリ大使館',link:'https://chile.gob.cl/japon/'},
+    stats:{rate:'1 CLP ≈ ¥0.17',rent:'CLP 300,000〜600,000/月',wage:'CLP 460,000/月（最低賃金）',costPerMonth:'¥8〜14万'},
+    requirements:['パスポート有効残存1年以上','往復航空券または購入資金','生活費証明'],
+    overview:'南米で最も政治・経済が安定した国。ビザ費用無料。サンティアゴは都市機能が高く住みやすい。アタカマ砂漠・パタゴニアなど世界屈指の自然が魅力。スペイン語圏だが英語教育熱も高い。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,400',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療','緊急搬送'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：無料（日チリ協定による）',source:'在日チリ大使館',link:'https://chile.gob.cl/japon/'},
+    {date:'2024-01',tag:'最賃',tagClass:'tag-work',text:'最低賃金CLP$500,000/月（2024年）',source:'チリ労働省',link:'https://www.mintrab.gob.cl/'},
+    {date:'2024-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日チリ大使館',link:'https://chile.gob.cl/japon/'}
+  ]
+  },
+
+  // ─── 追加13カ国（欧州）───
+  {
+    id:'dk',flag:'🇩🇰',name:'デンマーク',region:'europe',
+    tags:['北欧','高賃金','英語通じる'],tagClass:['tag-pop','tag-work','tag-lang'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'DKK 595（約¥13,000）',method:'在日デンマーク大使館',link:'https://japan.um.dk/'},
+    stats:{rate:'1 DKK ≈ ¥22',rent:'DKK 7,000〜12,000/月',wage:'平均約DKK 150/時（業種により大きく異なる）',costPerMonth:'¥17〜25万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'北欧の高賃金国。英語が非常に堪能な国民が多く英語のみで生活可能。物価は高いが賃金も高め。福祉・観光・農業での就労が一般的。コペンハーゲンはサイクリングの街としても有名。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,100',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：DKK 935（約€125）',source:'在日デンマーク大使館',link:'https://japan.um.dk/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜35歳まで申請可能',source:'在日デンマーク大使館',link:'https://japan.um.dk/'},
+    {date:'2025-01',tag:'最賃',tagClass:'tag-work',text:'法定最低賃金なし・業種別労使協定でDKK 130〜180/時（約€17〜24）が目安',source:'デンマーク政府（Work in Denmark）',link:'https://www.workindenmark.dk/'}
+  ]
+  },
+  {
+    id:'no',flag:'🇳🇴',name:'ノルウェー',region:'europe',
+    tags:['北欧','世界最高水準賃金','自然豊か'],tagClass:['tag-work','tag-pop','tag-lang'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'NOK 600（約¥8,000）',method:'在日ノルウェー大使館',link:'https://www.norway.no/ja/japan/'},
+    stats:{rate:'1 NOK ≈ ¥14',rent:'NOK 8,000〜14,000/月',wage:'平均NOK 180〜220/時',costPerMonth:'¥17〜26万'},
+    requirements:['パスポート有効残存1年以上','生活費NOK 20,000以上','健康保険加入証明'],
+    overview:'世界最高水準の賃金。フィヨルドや北極圏など絶景が魅力。オスロは物価が非常に高いが給与も高い。農業・観光・水産業での就労が多い。英語はほぼ通じる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,100',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：NOK 3,900（約€340）',source:'在日ノルウェー大使館',link:'https://www.norway.no/ja/japan/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜35歳まで申請可能',source:'在日ノルウェー大使館',link:'https://www.norway.no/ja/japan/'},
+    {date:'2025-01',tag:'最賃',tagClass:'tag-work',text:'業種別最低賃金制（農業・漁業・建設等）：NOK 175〜/時（約€15〜）',source:'ノルウェー労働監督局',link:'https://www.arbeidstilsynet.no/'}
+  ]
+  },
+  {
+    id:'se',flag:'🇸🇪',name:'スウェーデン',region:'europe',
+    tags:['北欧','英語通じる','テック・デザイン大国'],tagClass:['tag-lang','tag-pop','tag-work'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'SEK 1,000（約¥13,000）',method:'在日スウェーデン大使館',link:'https://www.swedenabroad.se/ja/embassies/japan-tokyo/'},
+    stats:{rate:'1 SEK ≈ ¥13',rent:'SEK 7,000〜13,000/月',wage:'平均SEK 160/時',costPerMonth:'¥15〜23万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'IKEA・Spotify・H&Mなど世界的ブランドの本拠地。英語が流暢な国民が多く働きやすい。ストックホルムはデザイン・テック産業が盛ん。夏は白夜、冬はオーロラも楽しめる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,100',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：SEK 2,000（約€175）',source:'在日スウェーデン大使館',link:'https://www.swedenabroad.se/ja/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜30歳まで申請可能',source:'スウェーデン移民局（Migrationsverket）',link:'https://www.migrationsverket.se/'},
+    {date:'2025-01',tag:'最賃',tagClass:'tag-work',text:'法定最低賃金なし・業界団体交渉によりSEK 130〜/時（約€11〜）が目安',source:'スウェーデン移民局（Migrationsverket）',link:'https://www.migrationsverket.se/'}
+  ]
+  },
+  {
+    id:'fi',flag:'🇫🇮',name:'フィンランド',region:'europe',
+    tags:['北欧','サウナの国','IT先進国'],tagClass:['tag-pop','tag-lang','tag-work'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€300（約¥49,000）',method:'在日フィンランド大使館',link:'https://finlandabroad.fi/web/jpn/front-page'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€700〜1,200/月',wage:'平均€13〜16/時',costPerMonth:'¥13〜20万'},
+    requirements:['パスポート有効残存1年以上','生活費€2,500以上','健康保険加入証明'],
+    overview:'世界幸福度ランキング常連の国。英語が広く話される。IT・テクノロジー産業が発展しており、観光業・農業・保育分野での就労も。ヘルシンキはコンパクトで住みやすい街。サウナ文化を体験できる唯一無二の環境。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,100',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€100',source:'在日フィンランド大使館',link:'https://finlandabroad.fi/web/jpn/start'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜30歳まで申請可能',source:'フィンランド移民局（Migri）',link:'https://migri.fi/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-pop',text:'世界幸福度ランキング1位（2024年）。自然豊かな環境でワーホリ',source:'フィンランド政府',link:'https://finland.fi/ja/'}
+  ]
+  },
+  {
+    id:'es',flag:'🇪🇸',name:'スペイン',region:'europe',
+    tags:['EU人気','スペイン語圏','物価比較的安'],tagClass:['tag-pop','tag-lang','tag-cost'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€79（約¥13,000）',method:'在日スペイン大使館',link:'https://www.exteriores.gob.es/Embajadas/tokio/'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€500〜1,100/月',wage:'€8.57/時（最低賃金）',costPerMonth:'¥11〜18万'},
+    requirements:['パスポート有効残存1年以上','生活費€4,800以上','健康保険加入証明','往復航空券'],
+    overview:'バルセロナ・マドリード・バレンシアなど魅力的な都市が多い。スペイン語を身につけたい人に最適。観光業・ホスピタリティでの就労が多い。EU内の旅行拠点としても便利。フラメンコ・食文化・建築が圧巻。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,000〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€80',source:'在日スペイン大使館',link:'https://www.exteriores.gob.es/Embajadas/tokio/es/Paginas/inicio.aspx'},
+    {date:'2024-01',tag:'最賃',tagClass:'tag-work',text:'最低賃金€1,134/月（2024年）',source:'スペイン労働省',link:'https://www.mites.gob.es/'},
+    {date:'2025-01',tag:'年齢',tagClass:'tag-pop',text:'年齢制限：18〜35歳まで申請可能',source:'在日スペイン大使館',link:'https://www.exteriores.gob.es/Embajadas/tokio/es/Paginas/inicio.aspx'}
+  ]
+  },
+  {
+    id:'cz',flag:'🇨🇿',name:'チェコ',region:'europe',
+    tags:['物価安い','プラハが美しい','ビール安い'],tagClass:['tag-cost','tag-pop','tag-lang'],
+    visa:{age:'18〜26歳',duration:'最長12ヶ月',fee:'CZK 3,000（約¥20,000）',method:'在日チェコ大使館',link:'https://www.mzv.cz/tokyo'},
+    stats:{rate:'1 CZK ≈ ¥6.7',rent:'CZK 12,000〜20,000/月',wage:'CZK 113.5/時（最低賃金）',costPerMonth:'¥11〜16万'},
+    requirements:['パスポート有効残存1年以上','生活費CZK 100,000以上','健康保険加入証明','⚠️年齢制限18〜26歳'],
+    overview:'欧州で最も美しい街の一つ「プラハ」を擁する国。物価がEU内では安め。ビールが水より安い国として有名。観光業・IT・製造業での就労が多い。年齢制限が18〜26歳と厳しいので注意。英語も広まりつつある。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'年齢制限',tagClass:'tag-cost',text:'年齢制限：18〜26歳（他国より厳しい点に注意）',source:'在日チェコ大使館',link:'https://www.mzv.cz/tokyo'},
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：CZK 2,500（約€100）',source:'在日チェコ大使館',link:'https://www.mzv.cz/tokyo'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在',source:'在日チェコ大使館',link:'https://www.mzv.cz/tokyo'}
+  ]
+  },
+  {
+    id:'pl',flag:'🇵🇱',name:'ポーランド',region:'europe',
+    tags:['物価安い','EU最東部','格安で欧州体験'],tagClass:['tag-cost','tag-lang','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'PLN 100（約¥4,000）',method:'在日ポーランド大使館',link:'https://tokio.msz.gov.pl/ja/'},
+    stats:{rate:'1 PLN ≈ ¥37',rent:'PLN 1,500〜3,000/月',wage:'PLN 28.1/時（最低賃金）',costPerMonth:'¥8〜13万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'EU内で物価が安い国。ワルシャワ・クラクフは歴史的な美しい街。ビザ費用が格安で始めやすい。近年IT産業が急成長中。英語が通じる若者が増えているが、ポーランド語があると仕事の幅が広がる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'最賃',tagClass:'tag-work',text:'最低賃金PLN 30.5/時（2025年1月〜）',source:'ポーランド政府',link:'https://www.gov.pl/web/rodzina'},
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：PLN 480（約€115）',source:'在日ポーランド大使館',link:'https://tokio.msz.gov.pl/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜35歳まで申請可能',source:'在日ポーランド大使館',link:'https://tokio.msz.gov.pl/'}
+  ]
+  },
+  {
+    id:'hu',flag:'🇭🇺',name:'ハンガリー',region:'europe',
+    tags:['物価安い','温泉の国','EU圏'],tagClass:['tag-cost','tag-pop','tag-lang'],
+    visa:{age:'18〜35歳',duration:'最長12ヶ月',fee:'HUF 14,600（約¥6,000）',method:'在日ハンガリー大使館',link:'https://tokio.mfa.gov.hu/'},
+    stats:{rate:'1 HUF ≈ ¥0.42',rent:'HUF 150,000〜300,000/月',wage:'HUF 1,680/時（最低賃金）',costPerMonth:'¥8〜13万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'ブダペストは「ドナウの真珠」と称される美都市。温泉文化が豊かでセーチェーニ温泉など観光スポットも充実。EU圏で物価が安め。観光業・ホスピタリティでの就労が中心。35歳まで申請可能。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€80（目安）',source:'在日ハンガリー大使館',link:'https://tokyo.mfa.gov.hu/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日ハンガリー大使館',link:'https://tokyo.mfa.gov.hu/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-pop',text:'ブダペストは物価が比較的安く東欧人気No.1のワーホリ先',source:'在日ハンガリー大使館',link:'https://tokyo.mfa.gov.hu/'}
+  ]
+  },
+  {
+    id:'sk',flag:'🇸🇰',name:'スロバキア',region:'europe',
+    tags:['穴場EU国','物価安','中欧拠点'],tagClass:['tag-cost','tag-lang','tag-pop'],
+    visa:{age:'18〜35歳',duration:'最長12ヶ月',fee:'€60（約¥9,800）',method:'在日スロバキア大使館',link:'https://www.mzv.sk/tokyo'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€400〜800/月',wage:'€7.61/時（最低賃金）',costPerMonth:'¥8〜13万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'チェコ・オーストリア・ハンガリーと隣接する中欧の穴場。ブラチスラバはウィーンから電車30分の距離。物価が安く旅行拠点として便利。山岳・城塞などの自然・歴史も豊か。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€60（目安）',source:'在日スロバキア大使館',link:'https://www.mzv.sk/tokyo'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日スロバキア大使館',link:'https://www.mzv.sk/tokyo'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-cost',text:'EU内でも物価が安い穴場ワーホリ先。IT産業が急成長中',source:'在日スロバキア大使館',link:'https://www.mzv.sk/tokyo'}
+  ]
+  },
+  {
+    id:'lt',flag:'🇱🇹',name:'リトアニア',region:'europe',
+    tags:['物価激安','EU圏','バルト三国'],tagClass:['tag-cost','tag-lang','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€60（約¥9,800）',method:'在日リトアニア大使館',link:'https://jp.mfa.lt/'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€300〜600/月',wage:'€7.47/時（最低賃金）',costPerMonth:'¥7〜11万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'バルト三国の一つ。ヴィリニュスの旧市街はユネスコ世界遺産。EU内でも物価が最安クラス。IT産業が発達しており、フィンテック・スタートアップも盛ん。英語が若者の間で普及している。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€80（目安）',source:'在日リトアニア大使館',link:'https://jp.mfa.lt/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日リトアニア大使館',link:'https://jp.mfa.lt/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-pop',text:'世界最先端のデジタル国家。SkypeやVinted発祥の地',source:'リトアニア政府',link:'https://jp.mfa.lt/'}
+  ]
+  },
+  {
+    id:'ee',flag:'🇪🇪',name:'エストニア',region:'europe',
+    tags:['デジタル大国','物価安','バルト三国'],tagClass:['tag-pop','tag-cost','tag-lang'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€60（約¥9,800）',method:'在日エストニア大使館',link:'https://www.tokyo.mfa.ee/'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€350〜700/月',wage:'€8.34/時（最低賃金）',costPerMonth:'¥7〜12万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'世界初のデジタル国家。オンライン行政が発達し、e-Residencyが有名。タリンの旧市街は中世の景観が残る絶景。IT・スタートアップ企業が集積。Skype発祥の地。英語が広く通じる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€80（目安）',source:'在日エストニア大使館',link:'https://tokyo.mfa.ee/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日エストニア大使館',link:'https://tokyo.mfa.ee/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-pop',text:'デジタル先進国・e-Residency制度で有名。IT企業が集積',source:'エストニア政府',link:'https://e-resident.gov.ee/'}
+  ]
+  },
+  {
+    id:'lv',flag:'🇱🇻',name:'ラトビア',region:'europe',
+    tags:['物価安','バルト三国','自然豊か'],tagClass:['tag-cost','tag-lang','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€60（約¥9,800）',method:'在日ラトビア大使館',link:'https://www.mfa.gov.lv/en/tokyo'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€300〜600/月',wage:'€7.00/時（最低賃金）',costPerMonth:'¥7〜11万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'バルト三国の中央に位置するラトビア。リガ旧市街はユネスコ世界遺産。森と湖が美しい自然国家。物価はEU内最安クラス。観光業・農業・IT分野での就労が中心。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€80（目安）',source:'在日ラトビア大使館',link:'https://www.mfa.gov.lv/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日ラトビア大使館',link:'https://www.mfa.gov.lv/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-cost',text:'EU最安クラスの物価。リガ旧市街は世界遺産',source:'ラトビア政府',link:'https://www.mfa.gov.lv/'}
+  ]
+  },
+  {
+    id:'si',flag:'🇸🇮',name:'スロベニア',region:'europe',
+    tags:['自然の宝庫','物価安','小国'],tagClass:['tag-cost','tag-pop','tag-lang'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€60（約¥9,800）',method:'在日スロベニア大使館',link:'https://tokyo.veleposlanistvo.si/'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€400〜800/月',wage:'€7.40/時（最低賃金）',costPerMonth:'¥8〜12万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明'],
+    overview:'ブレッド湖・トリグラフ山など絶景の宝庫。EU加盟の小国で物価は比較的安め。首都リュブリャナは「ミニ・プラハ」とも呼ばれる可愛い街。観光・アウトドア業界での就労が中心。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€80（目安）',source:'在日スロベニア大使館',link:'https://www.gov.si/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日スロベニア大使館',link:'https://www.gov.si/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-pop',text:'ブレッド湖など絶景多数。穴場かつ自然豊かなワーホリ先',source:'スロベニア政府',link:'https://www.gov.si/'}
+  ]
+  },
+  {
+    id:'at',flag:'🇦🇹',name:'オーストリア',region:'europe',
+    tags:['音楽・文化大国','EU圏','スキー天国'],tagClass:['tag-pop','tag-lang','tag-work'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€75（約¥12,000）',method:'在日オーストリア大使館',link:'https://www.bmeia.gv.at/oeb-tokio/'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€700〜1,400/月',wage:'最低賃金なし（業種別協定）',costPerMonth:'¥14〜22万'},
+    requirements:['パスポート有効残存1年以上','生活費€3,000以上','健康保険加入証明'],
+    overview:'ウィーンはモーツァルト・ベートーベンゆかりの音楽の都。カフェ文化・芸術が豊か。スキーリゾートが有名でウィンタースポーツ関連の仕事も。ドイツ語圏だが観光地では英語が通じる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,000〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€120（目安）',source:'在日オーストリア大使館',link:'https://www.bmeia.gv.at/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜30歳まで申請可能',source:'在日オーストリア大使館',link:'https://www.bmeia.gv.at/'},
+    {date:'2025-01',tag:'最賃',tagClass:'tag-work',text:'業種別最低賃金：€1,800〜2,000/月（目安）',source:'オーストリア経済議会（WKO）',link:'https://www.wko.at/'}
+  ]
+  },
+  {
+    id:'be',flag:'🇧🇪',name:'ベルギー',region:'europe',
+    tags:['EU本部','チョコ・ビール','中欧拠点'],tagClass:['tag-pop','tag-lang','tag-work'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€160（約¥26,000）',method:'在日ベルギー大使館',link:'https://japan.diplomatie.belgium.be/ja'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€700〜1,400/月',wage:'€11.47/時（最低賃金）',costPerMonth:'¥14〜22万'},
+    requirements:['パスポート有効残存1年以上','生活費証明','健康保険加入証明','犯罪経歴証明書'],
+    overview:'EU・NATOの本部が置かれる国際都市。ブリュッセル・ブルージュ・ゲントは中世の景観が美しい。チョコレート・ワッフル・ビールが名物。フランス語・オランダ語・ドイツ語の3言語国家。英語も広く通じる。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,000',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,000〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€180（目安）',source:'在日ベルギー大使館',link:'https://japan.diplomatie.belgium.be/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜35歳まで申請可能',source:'在日ベルギー大使館',link:'https://japan.diplomatie.belgium.be/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-pop',text:'EU本部・NATO本部があるブリュッセルで国際経験を積める',source:'ベルギー外務省',link:'https://japan.diplomatie.belgium.be/'}
+  ]
+  },
+  {
+    id:'nl',flag:'🇳🇱',name:'オランダ',region:'europe',
+    tags:['英語通じる','ビジネス環境良好','EU先進国'],tagClass:['tag-lang','tag-work','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'€192（約¥31,500）',method:'在日オランダ大使館',link:'https://www.netherlandsworldwide.nl/countries/japan'},
+    stats:{rate:'1 EUR ≈ ¥164',rent:'€900〜1,600/月',wage:'€13.27/時（最低賃金）',costPerMonth:'¥16〜24万'},
+    requirements:['パスポート有効残存1年以上','生活費€2,800以上','健康保険加入証明'],
+    overview:'国民の英語力が世界最高水準。アムステルダムは自転車の街で生活しやすい。花き栽培・農業が盛んで就労チャンスも多い。チューリップ・風車・運河など観光スポットも充実。欧州有数のビジネス環境。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,100',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥6,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：€192（2024年〜）',source:'オランダ移民局（IND）',link:'https://ind.nl/'},
+    {date:'2024-01',tag:'最賃',tagClass:'tag-work',text:'最低賃金€13.27/時（EU内高水準・2024年）',source:'オランダ政府',link:'https://www.rijksoverheid.nl/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜30歳まで申請可能',source:'オランダ移民局（IND）',link:'https://ind.nl/'}
+  ]
+  },
+  {
+    id:'is',flag:'🇮🇸',name:'アイスランド',region:'europe',
+    tags:['オーロラ','高賃金','自然が圧倒的'],tagClass:['tag-work','tag-pop','tag-lang'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'ISK 6,000（約¥6,000）',method:'在日アイスランド大使館（スウェーデン大使館管轄）',link:'https://www.government.is/diplomatic-missions/'},
+    stats:{rate:'1 ISK ≈ ¥1.0',rent:'ISK 150,000〜250,000/月',wage:'平均ISK 2,500〜3,500/時',costPerMonth:'¥16〜25万'},
+    requirements:['パスポート有効残存1年以上','生活費ISK 200,000以上','健康保険加入証明'],
+    overview:'オーロラ・間欠泉・氷河が見られる北大西洋の島国。人口37万人の小国だが賃金は高め。観光・漁業・農業での就労が中心。英語が広く通じる。物価は高いが給与も高い。壮大な自然を体感したい人に最高の環境。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,200',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥7,000〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：ISK 15,900（約€105）',source:'アイスランド移民局（UTL）',link:'https://utl.is/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・オーロラ観賞ができる唯一のワーホリ先',source:'アイスランド移民局（UTL）',link:'https://utl.is/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-pop',text:'観光業・漁業での就労が豊富。雄大な自然体験が魅力',source:'アイスランド観光局',link:'https://www.iceland.is/'}
+  ]
+  },
+  // ─── アジア・南米（追加）───
+  {
+    id:'hk',flag:'🇭🇰',name:'香港',region:'asia',
+    tags:['アジア金融センター','近距離','格安ビザ'],tagClass:['tag-pop','tag-cost','tag-lang'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'HKD 230（約¥4,400）',method:'在日香港政府観光局・領事館',link:'https://www.immd.gov.hk/'},
+    stats:{rate:'1 HKD ≈ ¥19',rent:'HKD 6,000〜12,000/月',wage:'HKD 40/時（最低賃金）',costPerMonth:'¥12〜20万'},
+    requirements:['パスポート有効残存14ヶ月以上','往復航空券または購入資金HKD 10,000以上','健康保険加入証明'],
+    overview:'アジア有数の国際金融センター。英語・広東語が公用語で英語のみで働ける環境も多い。金融・IT・ホスピタリティ業界での就労チャンスあり。食の多様性が抜群でコストパフォーマンスの良い食事も可能。近距離で渡航費も安め。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥800',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：HKD$230（約¥4,500）',source:'香港入国管理局（IMMD）',link:'https://www.immd.gov.hk/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・18〜30歳まで申請可能',source:'香港入国管理局（IMMD）',link:'https://www.immd.gov.hk/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-pop',text:'アジア金融センターで国際的なビジネス経験を積める。日本語も通じやすい',source:'香港政府',link:'https://www.gov.hk/'}
+  ]
+  },
+  {
+    id:'uy',flag:'🇺🇾',name:'ウルグアイ',region:'latin',
+    tags:['南米最も安定','スペイン語圏','牛肉が安い'],tagClass:['tag-cost','tag-lang','tag-pop'],
+    visa:{age:'18〜30歳',duration:'最長12ヶ月',fee:'UYU 4,000（約¥16,000）',method:'在日ウルグアイ大使館',link:'https://www.embajada-uruguay.jp/'},
+    stats:{rate:'1 UYU ≈ ¥3.9',rent:'UYU 15,000〜30,000/月',wage:'UYU 120/時（最低賃金目安）',costPerMonth:'¥8〜14万'},
+    requirements:['パスポート有効残存1年以上','往復航空券','生活費証明','健康保険加入証明'],
+    overview:'南米で最も政治・経済が安定した国の一つ（チリと並ぶ）。首都モンテビデオは生活水準が高く南米の「スイス」とも呼ばれる。農業・観光・IT分野での就労が一般的。牛肉が安くておいしい国として有名。',
+    esims:[{provider:'Airalo',plan:'3GB/30日',days:'30日',price:'¥1,400',badge:'cheapest',label:'最安',link:'https://www.airalo.com/'}],
+    insurance:[{provider:'AIU損害保険',monthly:'¥5,500〜/月',coverage:'海外旅行保険',features:['疾病治療','緊急搬送'],link:'https://www.aig.co.jp/'}],
+    news:[
+    {date:'2025-01',tag:'ビザ料金',tagClass:'tag-cost',text:'ワーホリビザ申請料金：USD$60（目安）',source:'在日ウルグアイ大使館',link:'https://exteriores.gob.uy/'},
+    {date:'2025-01',tag:'滞在',tagClass:'tag-pop',text:'最長12ヶ月滞在・35歳まで申請可能',source:'在日ウルグアイ大使館',link:'https://exteriores.gob.uy/'},
+    {date:'2025-01',tag:'情報',tagClass:'tag-cost',text:'南米の「スイス」と称される安定した環境。南米ワーホリの穴場',source:'ウルグアイ政府',link:'https://exteriores.gob.uy/'}
+  ]
+  },
+];
+
+const LOCAL_DATA = {
+  au:{
+    localInsurance:[
+      {provider:'Bupa Australia',type:'OVHC（WHV向け）',monthly:'AUD 35〜/月（約¥3,600〜）',features:['病院受診','処方薬','緊急搬送'],link:'https://www.bupa.com.au/health-insurance/oshc',note:'日本人WHVに人気No.1'},
+      {provider:'Medibank',type:'OVHC',monthly:'AUD 38〜/月',features:['病院受診','歯科（オプション）'],link:'https://www.medibank.com.au/overseas-health-insurance/ovhc/',note:'大手・サポートが手厚い'},
+      {provider:'AHM',type:'OVHC',monthly:'AUD 30〜/月',features:['基本的な医療カバー'],link:'https://www.ahmhealth.com.au/',note:'最安クラス'},
+    ],
+    localSim:[
+      {provider:'Amaysim',plan:'15GB/月',price:'AUD 25（約¥2,550）',network:'Optus回線',note:'eSIM対応・WHV定番',link:'https://www.amaysim.com.au/'},
+      {provider:'Spintel',plan:'10GB/月',price:'AUD 19.95（約¥2,035）',network:'Optus回線',note:'格安・長期向け',link:'https://www.spintel.net.au/'},
+      {provider:'Woolworths Mobile',plan:'30GB/月',price:'AUD 10（約¥1,020）',network:'Telstra回線',note:'スーパーで購入可・コスパ最強',link:'https://www.woolworthsmobile.com.au/'},
+    ]
+  },
+  ca:{
+    localInsurance:[
+      {provider:'Guard.me',type:'留学・ワーホリ向け',monthly:'CAD 40〜/月',features:['医療・歯科','処方薬','緊急搬送'],link:'https://www.guard.me/',note:'日本人に人気'},
+      {provider:'Tugo',type:'トラベル保険',monthly:'CAD 50〜/月',features:['緊急医療','搬送'],link:'https://www.tugo.com/',note:''},
+    ],
+    localSim:[
+      {provider:'Public Mobile',plan:'15GB/月',price:'CAD 25（約¥2,700）',network:'Telus回線',note:'長期割引あり',link:'https://www.publicmobile.ca/'},
+      {provider:'Chatr',plan:'2GB/月',price:'CAD 15（約¥1,620）',network:'Rogers回線',note:'最安クラス',link:'https://www.chatrwireless.com/'},
+    ]
+  },
+  nz:{
+    localInsurance:[
+      {provider:'Southern Cross',type:'NZ国内保険',monthly:'NZD 40〜/月',features:['医療','歯科'],link:'https://www.southerncross.co.nz/',note:'NZ最大手'},
+    ],
+    localSim:[
+      {provider:'Skinny Mobile',plan:'3GB/月',price:'NZD 16（約¥1,440）',network:'Spark回線',note:'格安・eSIM対応',link:'https://www.skinny.co.nz/'},
+      {provider:'Warehouse Mobile',plan:'無制限',price:'NZD 30（約¥2,700）',network:'Spark回線',note:'コスパ良し',link:'https://www.warehousemobile.co.nz/'},
+    ]
+  },
+  uk:{
+    localInsurance:[
+      {provider:'NHS（国民保健サービス）',type:'IHS加入で利用可',monthly:'ビザ申請時£1,035/年を一括払い',features:['GP受診','専門医','緊急医療'],link:'https://www.nhs.uk/',note:'IHS費用込みで利用可能'},
+      {provider:'Cigna UK',type:'民間保険（オプション）',monthly:'£30〜/月',features:['歯科','眼科','民間病院'],link:'https://www.cigna.co.uk/',note:'NHSの補完として'},
+    ],
+    localSim:[
+      {provider:'giffgaff',plan:'20GB/月',price:'£10（約¥1,930）',network:'O2回線',note:'契約縛りなし・定番',link:'https://www.giffgaff.com/'},
+      {provider:'Smarty',plan:'無制限',price:'£20（約¥3,860）',network:'Three回線',note:'データシェア機能あり',link:'https://smarty.co.uk/'},
+      {provider:'VOXI',plan:'20GB/月',price:'£10（約¥1,930）',network:'Vodafone回線',note:'SNS無制限',link:'https://www.voxi.co.uk/'},
+    ]
+  },
+  ie:{
+    localInsurance:[
+      {provider:'VHI',type:'アイルランド民間保険',monthly:'€50〜/月',features:['入院','外来','歯科（オプション）'],link:'https://www.vhi.ie/',note:'アイルランド最大手'},
+    ],
+    localSim:[
+      {provider:'48',plan:'無制限',price:'€9.99（約¥1,640）',network:'Three回線',note:'最安クラス',link:'https://www.48.ie/'},
+      {provider:'Tesco Mobile',plan:'10GB/月',price:'€12（約¥1,970）',network:'Three回線',note:'スーパーで購入可',link:'https://www.tescomobile.ie/'},
+    ]
+  },
+  de:{
+    localInsurance:[
+      {provider:'TK（Techniker）',type:'公的健康保険',monthly:'収入の約14.6%（就労時）',features:['診察','処方薬','緊急搬送'],link:'https://www.tk.de/',note:'就労中は自動加入'},
+      {provider:'Care Concept',type:'外国人向け民間',monthly:'€30〜/月',features:['外来','入院'],link:'https://www.care-concept.de/',note:'到着直後の短期向け'},
+    ],
+    localSim:[
+      {provider:'Aldi Talk',plan:'8GB/月',price:'€8.99（約¥1,480）',network:'Telekom回線',note:'スーパーで購入可',link:'https://www.alditalk.de/'},
+      {provider:'Congstar',plan:'10GB/月',price:'€10（約¥1,640）',network:'Telekom回線',note:'長期向け',link:'https://www.congstar.de/'},
+    ]
+  },
+  fr:{
+    localInsurance:[
+      {provider:'CPAM（公的健康保険）',type:'就労開始3ヶ月後から申請可',monthly:'就労後に収入比例',features:['診察','処方薬','入院70%'],link:'https://www.ameli.fr/',note:'就労後に申請'},
+      {provider:'ACS',type:'外国人向け補完保険',monthly:'€30〜/月',features:['CPAM補完・旅行保険'],link:'https://www.acs-ami.com/',note:'到着直後の保険として'},
+    ],
+    localSim:[
+      {provider:'Free Mobile',plan:'20GB/月',price:'€19.99（約¥3,280）',network:'Free回線',note:'コスパ最強',link:'https://mobile.free.fr/'},
+      {provider:'Lebara',plan:'15GB/月',price:'€4.99（約¥820）',network:'SFR回線',note:'格安・国際通話付き',link:'https://mobile.lebara.com/fr/'},
+    ]
+  },
+  pt:{
+    localInsurance:[
+      {provider:'Médis',type:'ポルトガル民間保険',monthly:'€30〜/月',features:['診察','薬','専門医'],link:'https://www.medis.pt/',note:''},
+    ],
+    localSim:[
+      {provider:'NOS',plan:'10GB/月',price:'€9.99（約¥1,640）',network:'NOS回線',note:'ポルトガル最大手',link:'https://www.nos.pt/'},
+      {provider:'Lycamobile',plan:'5GB/月',price:'€4.99（約¥820）',network:'NOS回線',note:'格安・国際通話付き',link:'https://www.lycamobile.pt/'},
+    ]
+  },
+  kr:{
+    localInsurance:[
+      {provider:'国民健康保険（NHI）',type:'就労後加入可',monthly:'₩100,000〜/月（収入比例）',features:['病院受診','処方薬'],link:'https://www.nhis.or.kr/',note:'就労・居住後に申請'},
+    ],
+    localSim:[
+      {provider:'HelloMobile',plan:'無制限',price:'₩25,000/月（約¥2,750）',network:'KT回線',note:'外国人登録証なしでも可',link:'https://www.hellomobile.co.kr/'},
+      {provider:'Lyca Mobile Korea',plan:'5GB/月',price:'₩13,000/月（約¥1,430）',network:'KT回線',note:'格安',link:'https://www.lycamobile.kr/'},
+    ]
+  },
+  tw:{
+    localInsurance:[
+      {provider:'全民健康保険（NHI）',type:'6ヶ月居住後に加入可',monthly:'TWD 749/月（約¥3,600）',features:['診察','薬','入院'],link:'https://www.nhi.gov.tw/',note:'居住6ヶ月後に申請'},
+    ],
+    localSim:[
+      {provider:'中華電信（Chunghwa）',plan:'20GB/月',price:'TWD 399（約¥1,915）',network:'最大手回線',note:'安定した回線',link:'https://www.cht.com.tw/'},
+      {provider:'台灣之星',plan:'無制限',price:'TWD 299（約¥1,435）',network:'TWM回線',note:'格安',link:'https://www.tstar.com.tw/'},
+    ]
+  },
+  ar:{
+    localInsurance:[
+      {provider:'Orbit（旧iati）',type:'外国人・ワーホリ向け',monthly:'USD 30〜/月',features:['緊急医療','搬送','入院'],link:'https://www.iati.net/',note:'南米ワーホリで人気'},
+      {provider:'Mondo',type:'トラベル保険',monthly:'USD 25〜/月',features:['緊急医療','旅行保険'],link:'https://www.mondo.com/',note:'格安・英語対応'},
+    ],
+    localSim:[
+      {provider:'Claro Argentina',plan:'10GB/月',price:'ARS 2,000（約¥300）',network:'Claro',note:'ペソ安で非常に安い',link:'https://www.claro.com.ar/'},
+      {provider:'Personal',plan:'8GB/月',price:'ARS 1,800（約¥270）',network:'Telecom',note:'',link:'https://www.personal.com.ar/'},
+    ]
+  },
+  cl:{
+    localInsurance:[
+      {provider:'Orbit（旧iati）',type:'外国人・ワーホリ向け',monthly:'USD 30〜/月',features:['緊急医療','搬送','入院'],link:'https://www.iati.net/',note:'南米ワーホリで人気'},
+      {provider:'Assist Card',type:'旅行・滞在保険',monthly:'USD 25〜/月',features:['緊急医療','歯科','搬送'],link:'https://www.assistcard.com/',note:'南米で広く利用される'},
+    ],
+    localSim:[
+      {provider:'Entel',plan:'15GB/月',price:'CLP 8,990（約¥1,530）',network:'Entel',note:'チリ最大手・安定',link:'https://www.entel.cl/'},
+      {provider:'Claro Chile',plan:'10GB/月',price:'CLP 5,990（約¥1,020）',network:'Claro',note:'格安',link:'https://www.clarochile.cl/'},
+    ]
+  },
+  dk:{
+    localInsurance:[
+      {provider:'Mølholm（民間保険）',type:'外国人向け民間保険',monthly:'DKK 200〜/月（約¥4,200）',features:['診察','専門医','入院'],link:'https://www.molholm.dk/',note:'就労前のつなぎ保険として'},
+      {provider:'Europæiske ERV',type:'トラベル・滞在保険',monthly:'DKK 150〜/月',features:['緊急医療','搬送'],link:'https://www.erv.dk/',note:'デンマーク最大手トラベル保険'},
+    ],
+    localSim:[
+      {provider:'Oister',plan:'15GB/月',price:'DKK 49（約¥1,030）',network:'Telia回線',note:'格安No.1',link:'https://www.oister.dk/'},
+      {provider:'CBB Mobil',plan:'10GB/月',price:'DKK 39（約¥820）',network:'Telia回線',note:'最安クラス',link:'https://www.cbb.dk/'},
+    ]
+  },
+  no:{
+    localInsurance:[
+      {provider:'Gjensidige',type:'外国人向け民間保険',monthly:'NOK 300〜/月（約¥3,900）',features:['診察','緊急搬送','入院'],link:'https://www.gjensidige.no/',note:'ノルウェー最大手保険会社'},
+      {provider:'If Forsikring',type:'滞在・旅行保険',monthly:'NOK 250〜/月',features:['緊急医療','旅行保険'],link:'https://www.if.no/',note:'北欧全体で使えるプランあり'},
+    ],
+    localSim:[
+      {provider:'Chilimobil',plan:'10GB/月',price:'NOK 99（約¥1,290）',network:'Telia回線',note:'格安No.1',link:'https://www.chilimobil.no/'},
+      {provider:'MyCall',plan:'無制限',price:'NOK 179（約¥2,330）',network:'Telia回線',note:'コスパ良し',link:'https://www.mycall.no/'},
+    ]
+  },
+  se:{
+    localInsurance:[
+      {provider:'Folksam',type:'外国人向け民間保険',monthly:'SEK 200〜/月（約¥2,600）',features:['診察','処方薬','入院'],link:'https://www.folksam.se/',note:'スウェーデン最大手'},
+      {provider:'Gouda Reseförsäkring',type:'滞在保険',monthly:'SEK 150〜/月',features:['緊急医療','搬送','旅行保険'],link:'https://www.gouda.se/',note:'北欧ワーホリに人気'},
+    ],
+    localSim:[
+      {provider:'Hallon',plan:'10GB/月',price:'SEK 79（約¥1,030）',network:'Three回線',note:'格安No.1',link:'https://www.hallon.se/'},
+      {provider:'Vimla',plan:'無制限',price:'SEK 159（約¥2,070）',network:'Tele2回線',note:'コスパ最強',link:'https://www.vimla.se/'},
+    ]
+  },
+  fi:{
+    localInsurance:[
+      {provider:'LähiTapiola',type:'外国人向け民間保険',monthly:'€25〜/月',features:['緊急医療','診察','入院'],link:'https://www.lahitapiola.fi/',note:'フィンランド最大手保険'},
+      {provider:'If Vakuutus',type:'滞在保険',monthly:'€20〜/月',features:['緊急医療','搬送'],link:'https://www.if.fi/',note:'北欧全体をカバー'},
+    ],
+    localSim:[
+      {provider:'Moi Mobiili',plan:'無制限',price:'€10（約¥1,640）',network:'Elisa回線',note:'格安No.1',link:'https://www.moi.fi/'},
+      {provider:'DNA Prepaid',plan:'15GB/月',price:'€9.90（約¥1,630）',network:'DNA回線',note:'eSIM対応',link:'https://www.dna.fi/'},
+    ]
+  },
+  es:{
+    localInsurance:[
+      {provider:'Sanitas',type:'外国人向け民間保険',monthly:'€30〜/月',features:['診察','専門医','処方薬'],link:'https://www.sanitas.es/',note:'スペイン最大手民間保険'},
+      {provider:'DKV Seguros',type:'外国人・WHV向け',monthly:'€25〜/月',features:['外来','緊急医療','入院'],link:'https://www.dkvseguros.com/',note:'ワーホリビザ申請書類に対応'},
+    ],
+    localSim:[
+      {provider:'Digi',plan:'無制限',price:'€5（約¥820）',network:'Orange回線',note:'格安No.1',link:'https://digi.es/'},
+      {provider:'Lowi',plan:'30GB/月',price:'€6.99（約¥1,150）',network:'Vodafone回線',note:'コスパ最強',link:'https://www.lowi.es/'},
+    ]
+  },
+  cz:{
+    localInsurance:[
+      {provider:'Pojišťovna VZP',type:'外国人向け保険',monthly:'CZK 600〜/月（約¥3,900）',features:['診察','緊急医療','入院'],link:'https://www.pvzp.cz/',note:'チェコ最大手・外国人保険専門'},
+      {provider:'Maxima Insurance',type:'外国人滞在保険',monthly:'CZK 500〜/月',features:['外来','処方薬','搬送'],link:'https://www.maximainsurance.cz/',note:''},
+    ],
+    localSim:[
+      {provider:'Tesco Mobile CZ',plan:'5GB/月',price:'CZK 149（約¥970）',network:'T-Mobile回線',note:'格安',link:'https://www.tescomobile.cz/'},
+      {provider:'Mobil.cz',plan:'10GB/月',price:'CZK 199（約¥1,300）',network:'T-Mobile回線',note:'',link:'https://www.mobil.cz/'},
+    ]
+  },
+  pl:{
+    localInsurance:[
+      {provider:'PZU Ubezpieczenia',type:'外国人向け民間保険',monthly:'PLN 80〜/月（約¥2,800）',features:['診察','入院','緊急搬送'],link:'https://www.pzu.pl/',note:'ポーランド最大手保険'},
+      {provider:'Allianz Polska',type:'滞在保険',monthly:'PLN 60〜/月',features:['緊急医療','旅行保険'],link:'https://www.allianz.pl/',note:''},
+    ],
+    localSim:[
+      {provider:'Lajt Mobile',plan:'15GB/月',price:'PLN 9.99（約¥350）',network:'Orange回線',note:'格安No.1',link:'https://www.lajtmobile.pl/'},
+      {provider:'Nju Mobile',plan:'無制限',price:'PLN 19（約¥665）',network:'Orange回線',note:'コスパ最強',link:'https://www.nju.pl/'},
+    ]
+  },
+  hu:{
+    localInsurance:[
+      {provider:'Generali Biztosító',type:'外国人向け民間保険',monthly:'HUF 7,000〜/月（約¥2,800）',features:['外来','入院','処方薬'],link:'https://www.generali.hu/',note:'ハンガリー最大手'},
+      {provider:'Allianz Hungária',type:'滞在・旅行保険',monthly:'HUF 6,000〜/月',features:['緊急医療','搬送'],link:'https://www.allianz.hu/',note:''},
+    ],
+    localSim:[
+      {provider:'DIGI Táv',plan:'5GB/月',price:'HUF 1,490（約¥595）',network:'DIGI',note:'格安No.1',link:'https://www.digi.hu/'},
+      {provider:'Yettel Prepaid',plan:'10GB/月',price:'HUF 2,490（約¥995）',network:'Yettel',note:'',link:'https://www.yettel.hu/'},
+    ]
+  },
+  sk:{
+    localInsurance:[
+      {provider:'Union Zdravotná Poisťovňa',type:'外国人向け健康保険',monthly:'€30〜/月',features:['診察','処方薬','入院'],link:'https://www.union.sk/',note:'スロバキア大手'},
+      {provider:'Allianz Slovenská',type:'滞在保険',monthly:'€20〜/月',features:['緊急医療','搬送'],link:'https://www.allianz.sk/',note:''},
+    ],
+    localSim:[
+      {provider:'Orange SK Prepaid',plan:'5GB/月',price:'€4.99（約¥820）',network:'Orange',note:'',link:'https://www.orange.sk/'},
+      {provider:'O2 SK',plan:'10GB/月',price:'€9.99（約¥1,640）',network:'O2',note:'',link:'https://www.o2.sk/'},
+    ]
+  },
+  lt:{
+    localInsurance:[
+      {provider:'ERGO Lietuva',type:'外国人向け民間保険',monthly:'€15〜/月',features:['外来','緊急医療','搬送'],link:'https://www.ergo.lt/',note:'リトアニア大手'},
+      {provider:'PZU Lietuva',type:'滞在保険',monthly:'€12〜/月',features:['緊急医療','入院'],link:'https://www.pzu.lt/',note:''},
+    ],
+    localSim:[
+      {provider:'Labas（Tele2）',plan:'5GB/月',price:'€3.99（約¥655）',network:'Tele2',note:'格安',link:'https://www.tele2.lt/'},
+      {provider:'Bitė Lietuva',plan:'10GB/月',price:'€6.99（約¥1,150）',network:'Bitė',note:'',link:'https://www.bite.lt/'},
+    ]
+  },
+  ee:{
+    localInsurance:[
+      {provider:'If P&C Insurance',type:'外国人向け滞在保険',monthly:'€15〜/月',features:['緊急医療','搬送','外来'],link:'https://www.if.ee/',note:'エストニア大手'},
+      {provider:'Seesam',type:'民間保険',monthly:'€12〜/月',features:['外来','入院'],link:'https://www.seesam.ee/',note:''},
+    ],
+    localSim:[
+      {provider:'Telia Prepaid',plan:'10GB/月',price:'€3.99（約¥655）',network:'Telia',note:'格安',link:'https://www.telia.ee/'},
+      {provider:'Tele2 EE',plan:'5GB/月',price:'€2.99（約¥490）',network:'Tele2',note:'最安',link:'https://www.tele2.ee/'},
+    ]
+  },
+  lv:{
+    localInsurance:[
+      {provider:'Balta（Allianz）',type:'外国人向け民間保険',monthly:'€15〜/月',features:['外来','緊急医療','入院'],link:'https://www.balta.lv/',note:'ラトビア最大手'},
+      {provider:'If Insurance LV',type:'滞在保険',monthly:'€12〜/月',features:['緊急医療','搬送'],link:'https://www.if.lv/',note:''},
+    ],
+    localSim:[
+      {provider:'Tele2 LV Prepaid',plan:'5GB/月',price:'€3.99（約¥655）',network:'Tele2',note:'格安',link:'https://www.tele2.lv/'},
+      {provider:'LMT Prepaid',plan:'8GB/月',price:'€5.99（約¥985）',network:'LMT',note:'最大手・安定',link:'https://www.lmt.lv/'},
+    ]
+  },
+  si:{
+    localInsurance:[
+      {provider:'Triglav（Zavarovalnica）',type:'外国人向け民間保険',monthly:'€20〜/月',features:['診察','処方薬','入院'],link:'https://www.triglav.si/',note:'スロベニア最大手'},
+      {provider:'Vzajemna',type:'補完的健康保険',monthly:'€15〜/月',features:['外来','専門医','入院'],link:'https://www.vzajemna.si/',note:'就労後の補完保険として'},
+    ],
+    localSim:[
+      {provider:'A1 Slovenija',plan:'10GB/月',price:'€9.99（約¥1,640）',network:'A1',note:'',link:'https://www.a1.si/'},
+      {provider:'Telekom SI Prepaid',plan:'5GB/月',price:'€6.99（約¥1,150）',network:'Telekom',note:'',link:'https://www.telekom.si/'},
+    ]
+  },
+  at:{
+    localInsurance:[
+      {provider:'ÖGK（公的健康保険）',type:'就労後自動加入',monthly:'収入の約7.65%（就労時）',features:['診察','処方薬','入院','緊急搬送'],link:'https://www.gesundheitskasse.at/',note:'就労開始後に自動加入'},
+      {provider:'Wüstenrot',type:'就労前の民間保険',monthly:'€25〜/月',features:['外来','緊急医療'],link:'https://www.wuestenrot.at/',note:'就労前のつなぎ保険として'},
+    ],
+    localSim:[
+      {provider:'HoT（HoT Mobile）',plan:'15GB/月',price:'€7.90（約¥1,300）',network:'Magenta回線',note:'格安No.1',link:'https://www.hot.at/'},
+      {provider:'Spusu',plan:'20GB/月',price:'€9.90（約¥1,630）',network:'Magenta回線',note:'コスパ良し',link:'https://www.spusu.at/'},
+    ]
+  },
+  be:{
+    localInsurance:[
+      {provider:'CM（Christelijke Mutualiteit）',type:'公的健康保険（就労後）',monthly:'就労後に収入比例',features:['診察','処方薬','入院','専門医'],link:'https://www.cm.be/',note:'就労後に加入申請'},
+      {provider:'Helan',type:'就労前の民間保険',monthly:'€30〜/月',features:['緊急医療','外来'],link:'https://www.helan.be/',note:'到着直後のつなぎ保険'},
+    ],
+    localSim:[
+      {provider:'Proximus Prepaid',plan:'5GB/月',price:'€10（約¥1,640）',network:'Proximus',note:'ベルギー最大手',link:'https://www.proximus.be/'},
+      {provider:'Mobile Vikings',plan:'無制限',price:'€20（約¥3,280）',network:'Proximus回線',note:'コスパ最強',link:'https://www.mobilevikings.be/'},
+    ]
+  },
+  nl:{
+    localInsurance:[
+      {provider:'Zilveren Kruis',type:'公的健康保険（就労後）',monthly:'€130〜/月（就労時）',features:['診察','処方薬','入院','専門医'],link:'https://www.zilverenkruis.nl/',note:'就労後に加入義務あり'},
+      {provider:'Aon Travel Insurance',type:'就労前のつなぎ保険',monthly:'€30〜/月',features:['緊急医療','旅行保険'],link:'https://www.aon.nl/',note:'到着直後の保険として'},
+    ],
+    localSim:[
+      {provider:'Lebara NL',plan:'10GB/月',price:'€7.99（約¥1,310）',network:'Vodafone回線',note:'格安No.1',link:'https://mobile.lebara.com/nl/'},
+      {provider:'Ben',plan:'10GB/月',price:'€9（約¥1,480）',network:'T-Mobile回線',note:'',link:'https://www.ben.nl/'},
+    ]
+  },
+  is:{
+    localInsurance:[
+      {provider:'Sjúkratryggingar Íslands（SÍ）',type:'公的医療保険（就労後）',monthly:'就労後に自動加入',features:['診察','処方薬','入院','緊急搬送'],link:'https://www.sjukra.is/',note:'就労開始後に自動加入'},
+      {provider:'Vörður',type:'民間保険（就労前）',monthly:'ISK 3,000〜/月（約¥3,000）',features:['緊急医療','外来'],link:'https://www.vorður.is/',note:'到着直後のつなぎ保険'},
+    ],
+    localSim:[
+      {provider:'Nova Prepaid',plan:'5GB/月',price:'ISK 2,990（約¥2,990）',network:'Nova',note:'格安No.1',link:'https://www.nova.is/'},
+      {provider:'Síminn Prepaid',plan:'10GB/月',price:'ISK 3,990（約¥3,990）',network:'Síminn',note:'アイスランド最大手',link:'https://www.siminn.is/'},
+    ]
+  },
+  hk:{
+    localInsurance:[
+      {provider:'Blue（AIA）',type:'外国人向け医療保険',monthly:'HKD 200〜/月（約¥3,800）',features:['外来','入院','処方薬'],link:'https://www.blue.com.hk/',note:'オンライン完結・英語対応'},
+      {provider:'AXA香港',type:'滞在保険',monthly:'HKD 180〜/月',features:['緊急医療','外来','搬送'],link:'https://www.axa.com.hk/',note:''},
+    ],
+    localSim:[
+      {provider:'SmarTone Prepaid',plan:'50GB/月',price:'HKD 88（約¥1,680）',network:'SmarTone',note:'使いやすい',link:'https://www.smartone.com/'},
+      {provider:'CITIC Telecom 1O1O',plan:'無制限',price:'HKD 68（約¥1,300）',network:'1O1O',note:'格安',link:'https://www.1010.com.hk/'},
+    ]
+  },
+  uy:{
+    localInsurance:[
+      {provider:'Assist Card',type:'旅行・滞在保険',monthly:'USD 25〜/月',features:['緊急医療','歯科','搬送'],link:'https://www.assistcard.com/',note:'南米ワーホリで広く使われる'},
+      {provider:'Orbit（旧iati）',type:'外国人・ワーホリ向け',monthly:'USD 30〜/月',features:['緊急医療','入院','旅行保険'],link:'https://www.iati.net/',note:''},
+    ],
+    localSim:[
+      {provider:'Ancel',plan:'5GB/月',price:'UYU 350（約¥1,260）',network:'Ancel',note:'ウルグアイ国営・安定',link:'https://www.ancel.com.uy/'},
+      {provider:'Claro Uruguay',plan:'8GB/月',price:'UYU 299（約¥1,075）',network:'Claro',note:'格安',link:'https://www.claro.com.uy/'},
+    ]
+  },
+};
+
+// ═══════════════════════════════════════════════
+// AI-UPDATABLE DATA — データ更新日・バージョン管理
+// 金額・賃金・ビザ費用などを更新する際はこのセクションを参照
+// DATA_VERSION を更新してから各データを修正してください
+// ═══════════════════════════════════════════════
+const DATA_VERSION = {
+  version: '2025-03',
+  updatedAt: '2025年3月時点',
+  note: 'ビザ費用・最低賃金・生活費の目安。為替レートは変動します。最新情報は各国大使館公式サイトでご確認ください。',
+};
+
+// ─── AU現地情報（Notionリサーチより） ───
+const LOCAL_INFO = {
+  au: {
+    stores: [
+      {icon:'🛒',name:'ALDI',note:'コスパ最強！プライベートブランドが安くて品質◎。日本人WHVerの多くが愛用'},
+      {icon:'🛒',name:'Woolworths',note:'全国に展開する大手スーパー。品揃え豊富、成城石井的ポジション'},
+      {icon:'🛒',name:'Coles',note:'Woolworthsと並ぶ2大チェーン。オリジナル商品がコスパ良い'},
+      {icon:'🛒',name:'IGA',note:'コンビニ的な存在。近くて便利だが割高。緊急用に'},
+    ],
+    banks: [
+      {icon:'🏦',name:'NAB (National Australia Bank)',note:'口座開設が簡単・渡航前からオンライン申請可。Classic Accountは維持費無料。デビットカードをすぐ使える'},
+      {icon:'🏦',name:'CommBank (Commonwealth Bank)',note:'ATMが全国に多い・アプリが使いやすい。口座開設は渡航後'},
+    ],
+    transport: [
+      {icon:'🚌',name:'GoCard (TransLink)','city':'Brisbane / Gold Coast','note':'バス・電車・フェリーをキャッシュレスで利用。紛失しても残高保護あり。translink.com.auで登録'},
+      {icon:'🚌',name:'Opal Card','city':'Sydney','note':'シドニーの交通系ICカード。タッチ決済でバス・電車・フェリーが利用可'},
+      {icon:'🚌',name:'Myki Card','city':'Melbourne','note':'メルボルンの交通カード。myki.com.auで購入・チャージ'},
+    ],
+    jobs: [
+      {icon:'💼',name:'SEEK',url:'https://www.seek.com.au/',note:'オーストラリア最大の求人サイト。職種・地域で絞り込み可。まずここから'},
+      {icon:'💼',name:'Indeed Australia',url:'https://au.indeed.com/',note:'幅広い職種に対応。英語力不問の工場・農業系も多数'},
+      {icon:'💼',name:'Gumtree',url:'https://www.gumtree.com.au/',note:'短期・カジュアル仕事が多い。ルームシェア探しにも使える'},
+      {icon:'💼',name:'OnCue Talent',url:'https://www.oncue.com.au/',note:'ホスピタリティ特化のスタッフィングエージェンシー。ホテル・イベント系の仕事を紹介'},
+    ],
+    tax: [
+      {icon:'📋',name:'TFN申請（ATO）',url:'https://www.ato.gov.au/',note:'Tax File Number。働く前に必ず申請。ato.gov.auからオンラインで完結'},
+      {icon:'📋',name:'myGov',url:'https://my.gov.au/',note:'税務・スーパーアニュエーションを一括管理するポータル。TFN取得後に設定'},
+      {icon:'📋',name:'Superannuation',url:'https://www.australiansuper.com/',note:'雇用主が給与の11%を積み立てる年金。AustralianSuperが定番。帰国時に払い戻し申請（DASP）可'},
+    ],
+    tips: [
+      '🥩 肉類は日本より安い！まとめ買いして冷凍がお得',
+      '💡 ALDIのプライベートブランドを活用すれば食費を大幅に節約できる',
+      '📱 GoCard残高が少ないと乗車できないので定期的にチャージを忘れずに',
+      '💰 Super（スーパーアニュエーション）は帰国前にDASP申請で受け取れる（税金引かれるが損はない）',
+      '🚗 QLD州の運転免許は日本の免許＋NAATI翻訳で取得可能（試験なし）',
+    ],
+  },
+};
+
+const ROADMAP = [
+  {step:1,time:'12ヶ月前',title:'渡航先を決める',desc:'英語圏か非英語圏か、物価・ビザ難易度・自分の目的を整理して国を絞り込む。',tips:['費用比較ページで31カ国を一覧比較','年齢制限（多くは18〜30歳）を事前確認','1カ国につき原則1回のみ申請可能']},
+  {step:2,time:'11ヶ月前',title:'パスポートを確認・取得',desc:'有効期間が残り2年未満なら今すぐ更新を。新規取得は2〜3週間かかる。',tips:['残存期間2年以上が理想（国によっては1年以上でOK）','パスポートセンターまたは郵便局で申請可','急ぎの場合はパスポートセンターで速達申請（最短1〜2営業日）']},
+  {step:3,time:'10ヶ月前',title:'資金計画を立てる',desc:'渡航費・ビザ費用・生活費（最低3ヶ月分）・帰国費用をまとめて計算する。',tips:['英語圏（例：オーストラリア・カナダ）は初期費用¥50〜80万が目安','アジア（韓国・台湾）や東欧なら¥30〜50万でスタート可能','上部の計算ツールで国別の目安額を試算できます']},
+  {step:4,time:'8〜6ヶ月前',title:'ビザを申請する',desc:'オンライン申請・窓口申請・抽選制など、国によって大きく異なる。余裕をもって動くこと。',tips:['オンライン申請（例：オーストラリア）は数日で承認されることも','窓口申請（例：ドイツ・フランス）は予約が必要で数週間かかる','抽選制（例：カナダIEC）は抽選日から逆算して準備する']},
+  {step:5,time:'6ヶ月前',title:'語学の準備をする',desc:'完璧な語学力は不要。仕事・生活に必要な最低限の基礎を今から積み上げる。',tips:['Duolingo・HelloTalk・YouTubeで無料学習','「中学英語レベル＋度胸」で渡航している人が多数','語学学校への入学も検討するなら先に調べておく']},
+  {step:6,time:'5〜4ヶ月前',title:'保険を選ぶ',desc:'「日本で加入する海外旅行保険」か「現地加入の保険」かを比較する。',tips:['現地保険（例：オーストラリアのBupa OVHC）は月AUD30〜で格安','日本の保険は出発日から補償される安心感がある','長期滞在（6ヶ月〜）は現地保険の方がコスパ◎が多い']},
+  {step:7,time:'3ヶ月前',title:'航空券を購入する',desc:'片道でOK。早いほど安いが、3ヶ月前が価格と柔軟性のバランスが取れた時期。',tips:['片道航空券で入国できる国がほとんど（事前確認推奨）','Google Flights・Skyscannerで最安値をアラート設定','LCCなら東南アジア経由で安くなることも']},
+  {step:8,time:'2ヶ月前',title:'最初の宿を予約する',desc:'到着後1〜2週間分の短期宿を確保。シェアハウスは現地に着いてから探す。',tips:['HostelworldやBooking.comで日本語で予約できる','日本人ゲストハウスは情報収集の拠点になる','現地のFacebookグループ・Gumtree等でシェアハウスを探す']},
+  {step:9,time:'1ヶ月前',title:'荷物とスマホの準備',desc:'バックパック1つに収めるのが理想。スマホをSIMフリーにしてeSIMを準備。',tips:['スマホのSIMロック解除はキャリアに連絡（格安MVNOは不要な場合も）','eSIMなら現地到着直後から使えて空港SIM不要','変換プラグは渡航先によって異なるので確認']},
+  {step:10,time:'2週間前',title:'海外対応の決済手段を用意する',desc:'海外ATM・送金・日常払いに強いカードを準備する。手数料の差が大きい。',tips:['Wise（旧TransferWise）はレート最強・手数料最安クラス','クレジットカード（海外手数料無料のもの）も1枚あると安心','現金は現地通貨に換えすぎない。ATMで必要な分だけ引き出す']},
+  {step:11,time:'出発前日',title:'最終確認をする',desc:'ビザ・パスポート・保険証書・航空券・宿の予約確認を一式揃えてスクショ保存。',tips:['紙でも印刷しておくと入国審査がスムーズ','家族・緊急連絡先に渡航日程を共有しておく','クレジットカードの海外利用を事前に有効化']},
+  {step:12,time:'到着後（最初の1週間）',title:'現地の生活基盤を作る',desc:'SIM・銀行口座・税番号・住居・仕事探し。この5つを最初の1ヶ月で揃えるのが目標。',tips:['税番号（例：オーストラリアはTFN、カナダはSIN）は就労前に申請必須','銀行口座は到着後すぐに開設（現地カードはATMや支払いに必須）','仕事はIndeed・SEEK（AU）・現地Facebookグループから探す']},
+];
+
+const CHECKLIST_PHASES = [
+  {icon:'🛂',title:'パスポート・ビザ',phase:'visa',items:[
+    'パスポートの有効期限を確認（残2年以上推奨）',
+    'パスポート取得または更新を完了',
+    'ビザ申請の条件（年齢・国籍・回数制限）を確認',
+    'ビザ申請を完了（費用支払い含む）',
+    'ビザ承認通知をメール・スクリーンショットで保存',
+  ]},
+  {icon:'💰',title:'お金・保険',phase:'money',items:[
+    '目標貯金額を計算・設定（渡航費＋生活費3ヶ月分）',
+    '海外対応カードを取得（Wise推奨）',
+    'Wise口座を開設',
+    '海外保険を比較・申込（現地保険も検討）',
+    '緊急連絡先・家族への通知を済ませる',
+  ]},
+  {icon:'✈️',title:'航空券・宿泊',phase:'flight',items:[
+    '航空券を購入（片道でOK）',
+    '到着後1〜2週間の宿を予約（ホステル推奨）',
+    '現地の情報源を確認（Facebook群・reddit・X）',
+    '現地のシェアハウス探しサイトを把握しておく',
+  ]},
+  {icon:'🎒',title:'荷物・スマホ',phase:'packing',items:[
+    '荷物リストを作成（バックパック1つを目標）',
+    'スマホのSIMロック解除（キャリアに連絡）',
+    '現地SIMまたはeSIMを準備・購入',
+    '国際免許証取得（必要な場合）',
+    '変換プラグを確認・購入',
+    '歯科・健康診断を受けておく',
+  ]},
+  {icon:'🏠',title:'現地でやること',phase:'onsite',items:[
+    '現地SIMを取得して電話番号を確保',
+    '現地銀行口座を開設',
+    '税務番号取得（TFN・SIN・IRD等）',
+    'シェアハウスまたは長期滞在先に移動',
+    '仕事探しを開始（Indeed・Seek・Gumtree等）',
+    '現地保険への加入（現地保険を選んだ場合）',
+  ]},
+];
+
+const COMPARE_DATA = [
+  {flag:'🇦🇺',name:'オーストラリア',visaFee:'¥65,000',flight:'¥60,000〜100,000',monthly:'¥17〜22万',wage:'AUD 24.10/時（¥2,460）',duration:'最長12ヶ月（延長可）',badge:'popular'},
+  {flag:'🇨🇦',name:'カナダ',visaFee:'¥26,000',flight:'¥80,000〜140,000',monthly:'¥18〜26万',wage:'CAD 15〜17/時（¥1,600〜）',duration:'最長24ヶ月',badge:'popular'},
+  {flag:'🇳🇿',name:'ニュージーランド',visaFee:'¥19,000',flight:'¥60,000〜100,000',monthly:'¥14〜18万',wage:'NZD 23.15/時（¥2,080）',duration:'最長12ヶ月',badge:''},
+  {flag:'🇬🇧',name:'イギリス',visaFee:'¥210,000',flight:'¥80,000〜150,000',monthly:'¥22〜35万',wage:'£11.44/時（¥2,210）',duration:'最長24ヶ月',badge:''},
+  {flag:'🇮🇪',name:'アイルランド',visaFee:'¥30,000',flight:'¥80,000〜150,000',monthly:'¥18〜25万',wage:'€12.70/時（¥2,080）',duration:'最長12ヶ月',badge:''},
+  {flag:'🇩🇪',name:'ドイツ',visaFee:'¥12,000',flight:'¥80,000〜140,000',monthly:'¥13〜20万',wage:'€12.41/時（¥2,040）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇫🇷',name:'フランス',visaFee:'¥8,000',flight:'¥80,000〜130,000',monthly:'¥15〜22万',wage:'€11.65/時（¥1,910）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇵🇹',name:'ポルトガル',visaFee:'¥14,800',flight:'¥80,000〜130,000',monthly:'¥10〜16万',wage:'€820/月（最低賃金）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇰🇷',name:'韓国',visaFee:'¥7,000',flight:'¥15,000〜50,000',monthly:'¥10〜15万',wage:'₩9,860/時（¥1,090）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇹🇼',name:'台湾',visaFee:'¥5,000',flight:'¥20,000〜60,000',monthly:'¥9〜14万',wage:'TWD 176/時（¥845）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇦🇷',name:'アルゼンチン',visaFee:'ほぼ無料',flight:'¥100,000〜180,000',monthly:'¥6〜12万',wage:'変動大（高インフレ注意）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇨🇱',name:'チリ',visaFee:'無料',flight:'¥100,000〜180,000',monthly:'¥8〜14万',wage:'CLP 460,000/月',duration:'最長12ヶ月',badge:'cheap'},
+  // 欧州（追加）
+  {flag:'🇩🇰',name:'デンマーク',visaFee:'¥13,000',flight:'¥80,000〜150,000',monthly:'¥17〜25万',wage:'平均DKK 150/時',duration:'最長12ヶ月',badge:''},
+  {flag:'🇳🇴',name:'ノルウェー',visaFee:'¥8,000',flight:'¥80,000〜150,000',monthly:'¥17〜26万',wage:'平均NOK 200/時',duration:'最長12ヶ月',badge:''},
+  {flag:'🇸🇪',name:'スウェーデン',visaFee:'¥13,000',flight:'¥80,000〜150,000',monthly:'¥15〜23万',wage:'平均SEK 160/時',duration:'最長12ヶ月',badge:''},
+  {flag:'🇫🇮',name:'フィンランド',visaFee:'¥49,000',flight:'¥80,000〜150,000',monthly:'¥13〜20万',wage:'€13〜16/時',duration:'最長12ヶ月',badge:''},
+  {flag:'🇪🇸',name:'スペイン',visaFee:'¥13,000',flight:'¥80,000〜130,000',monthly:'¥11〜18万',wage:'€8.57/時（¥1,410）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇨🇿',name:'チェコ',visaFee:'¥20,000',flight:'¥80,000〜140,000',monthly:'¥11〜16万',wage:'CZK 113.5/時（¥760）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇵🇱',name:'ポーランド',visaFee:'¥4,000',flight:'¥80,000〜140,000',monthly:'¥8〜13万',wage:'PLN 28.1/時（¥1,040）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇭🇺',name:'ハンガリー',visaFee:'¥6,000',flight:'¥80,000〜140,000',monthly:'¥8〜13万',wage:'HUF 1,680/時（¥710）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇸🇰',name:'スロバキア',visaFee:'¥9,800',flight:'¥80,000〜140,000',monthly:'¥8〜13万',wage:'€7.61/時（¥1,250）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇱🇹',name:'リトアニア',visaFee:'¥9,800',flight:'¥80,000〜140,000',monthly:'¥7〜11万',wage:'€7.47/時（¥1,225）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇪🇪',name:'エストニア',visaFee:'¥9,800',flight:'¥80,000〜140,000',monthly:'¥7〜12万',wage:'€8.34/時（¥1,370）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇱🇻',name:'ラトビア',visaFee:'¥9,800',flight:'¥80,000〜140,000',monthly:'¥7〜11万',wage:'€7.00/時（¥1,150）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇸🇮',name:'スロベニア',visaFee:'¥9,800',flight:'¥80,000〜140,000',monthly:'¥8〜12万',wage:'€7.40/時（¥1,215）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇦🇹',name:'オーストリア',visaFee:'¥12,000',flight:'¥80,000〜140,000',monthly:'¥14〜22万',wage:'業種別協定（€12〜）',duration:'最長12ヶ月',badge:''},
+  {flag:'🇧🇪',name:'ベルギー',visaFee:'¥26,000',flight:'¥80,000〜140,000',monthly:'¥14〜22万',wage:'€11.47/時（¥1,880）',duration:'最長12ヶ月',badge:''},
+  {flag:'🇳🇱',name:'オランダ',visaFee:'¥31,500',flight:'¥80,000〜140,000',monthly:'¥16〜24万',wage:'€13.27/時（¥2,180）',duration:'最長12ヶ月',badge:''},
+  {flag:'🇮🇸',name:'アイスランド',visaFee:'¥6,000',flight:'¥100,000〜160,000',monthly:'¥16〜25万',wage:'ISK 2,500〜3,500/時',duration:'最長12ヶ月',badge:''},
+  // アジア・南米（追加）
+  {flag:'🇭🇰',name:'香港',visaFee:'¥4,400',flight:'¥15,000〜40,000',monthly:'¥12〜20万',wage:'HKD 40/時（¥760）',duration:'最長12ヶ月',badge:'cheap'},
+  {flag:'🇺🇾',name:'ウルグアイ',visaFee:'¥16,000',flight:'¥100,000〜180,000',monthly:'¥8〜14万',wage:'UYU 120/時',duration:'最長12ヶ月',badge:'cheap'},
+];
+
+// ─── YouTube検索リンク（常に最新動画が表示される）───
+const YT_SEARCHES = [
+  {flag:'🇦🇺',country:'オーストラリア',query:'オーストラリア ワーホリ 2025 vlog',note:'人気No.1。農業・都市生活・収入系が豊富'},
+  {flag:'🇨🇦',country:'カナダ',query:'カナダ ワーホリ 2025 vlog',note:'最長24ヶ月。バンクーバー・トロント生活記録'},
+  {flag:'🇳🇿',country:'ニュージーランド',query:'ニュージーランド ワーホリ 2025',note:'自然と仕事の両立。農業・観光業が多い'},
+  {flag:'🇬🇧',country:'イギリス',query:'イギリス ワーホリ 2025 vlog',note:'ロンドン生活・仕事探しのリアル'},
+  {flag:'🇩🇪',country:'ドイツ',query:'ドイツ ワーホリ 2025 日本人',note:'欧州拠点。35歳まで可能'},
+  {flag:'🇫🇷',country:'フランス',query:'フランス ワーホリ 2025',note:'パリ・地方での生活体験'},
+  {flag:'🇵🇹',country:'ポルトガル',query:'ポルトガル ワーホリ 2025',note:'物価安くて住みやすい。穴場ワーホリ先'},
+  {flag:'🇪🇸',country:'スペイン',query:'スペイン ワーホリ 2025',note:'バルセロナ・マドリードのリアル生活'},
+  {flag:'🇰🇷',country:'韓国',query:'韓国 ワーホリ 2025 vlog',note:'最近人気急上昇。近距離・格安で始めやすい'},
+  {flag:'🇹🇼',country:'台湾',query:'台湾 ワーホリ 2025',note:'日本語が通じる職場も。物価安い'},
+  {flag:'🇦🇷',country:'アルゼンチン',query:'アルゼンチン ワーホリ 2025',note:'南米ワーホリの最前線'},
+  {flag:'🇨🇱',country:'チリ',query:'チリ ワーキングホリデー 2025',note:'南米最安定国でのワーホリ生活'},
+];
+
+const FAQS = [
+  {q:'エージェントは本当に不要ですか？',a:'はい、不要です。ビザ申請は各国の公式サイトからオンラインで行えます（一部は在日大使館窓口）。エージェントは情報提供・書類チェックのサービスですが費用は数万〜30万円。このサイトの情報を活用すれば自分で完結できます。'},
+  {q:'英語力はどのくらい必要ですか？',a:'仕事・生活の最低ラインはTOEIC 400〜500程度（中学英語レベル）から渡航している人も多いです。農業・工場・清掃などは英語がほぼ不要な環境も。英語力より「行動力」の方が重要という体験談が多く、渡航中に自然と伸びます。'},
+  {q:'最初にいくら貯金が必要ですか？',a:'国によりますが目安は「渡航費＋現地生活費3ヶ月分＋帰国費用」。英語圏（AU・CA・NZ）なら¥50〜80万が安心ライン。アジア（韓国・台湾）や南米（チリ・アルゼンチン）なら¥30〜50万でも始められます。'},
+  {q:'現地での税金・確定申告はどうすればいいですか？',a:'国によって異なります。オーストラリアはTFN（税番号）を取得して毎年7月以降に確定申告。カナダはSIN番号。収入が発生したら税番号の取得を優先してください。帰国後に日本での確定申告が必要な場合もあります（所得により）。'},
+  {q:'保険はどうすればいいですか？現地保険か日本の保険か？',a:'①日本出発前に加入する「海外旅行保険」②現地加入の「ワーホリ向け現地保険」の2択。費用面では現地保険（例：AUのBupa OVHC AUD30〜35/月）の方が安い。日本の保険は出発前から補償される安心感あり。長期滞在なら現地保険がコスパ◎。'},
+  {q:'ビザは1カ国につき1回しか使えないですか？',a:'基本的にYES。ワーキングホリデービザは同一国に1回のみが原則です（オーストラリアのみ条件付きで2・3回目のビザあり）。複数の国でワーホリをする場合は、別々の国のビザを順番に申請・渡航するのが一般的。カナダとオーストラリアを連続でする人も多いです。'},
+  {q:'帰国後の就職活動は不利になりますか？',a:'一概に不利とは言えません。近年は「主体性・語学力・異文化適応力」として評価する企業も増えています。特に外資系・グローバル企業・観光業では強みになるケースも。「ワーホリ後 就職 体験談」で先人のブログ・動画を参考にしてみてください。'},
+];
+
+// ════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════
+let currentCountryFilter = 'all';
+let currentModalTab = 'visa';
+let currentModalCountry = null;
+let checklistState = {};
+try { const s = localStorage.getItem('whnavi_checklist'); if(s) checklistState = JSON.parse(s); } catch(e){}
+
+// ════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(n=>n.classList.remove('active'));
+  const nl = document.getElementById('nl-'+id);
+  if(nl) nl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='countries') renderCountries();
+  if(id==='checklist') renderChecklist();
+  if(id==='compare') renderCompare();
+}
+function toggleMobileMenu(){ document.getElementById('mobile-menu').classList.toggle('open'); }
+function closeMobileMenu(){ document.getElementById('mobile-menu').classList.remove('open'); }
+
+// ════════════════════════════════════════════════════════
+// FAQ
+// ════════════════════════════════════════════════════════
+function renderFaq(cid){
+  const el = document.getElementById(cid);
+  if(!el) return;
+  el.innerHTML = '<div class="faq-list-wrap">'+FAQS.map((f,i)=>`
+    <div class="faq-item" id="faq-${cid}-${i}">
+      <div class="faq-q" onclick="toggleFaq('${cid}',${i})">
+        <span>Q. ${f.q}</span><span class="faq-chevron">⌄</span>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('')+'</div>';
+}
+function toggleFaq(cid,i){ document.getElementById('faq-'+cid+'-'+i).classList.toggle('open'); }
+
+// ════════════════════════════════════════════════════════
+// ROADMAP
+// ════════════════════════════════════════════════════════
+function renderRoadmap(){
+  const el = document.getElementById('roadmap-container');
+  if(!el) return;
+  el.innerHTML = ROADMAP.map(r=>`
+    <div class="roadmap-card">
+      <div class="roadmap-num">${r.step}</div>
+      <div class="roadmap-time">${r.time}</div>
+      <div class="roadmap-title">${r.title}</div>
+      <div class="roadmap-desc">${r.desc}</div>
+      <ul class="roadmap-tips">${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// COUNTRIES
+// ════════════════════════════════════════════════════════
+function renderCountries(){
+  const grid = document.getElementById('country-grid');
+  if(!grid) return;
+  const list = currentCountryFilter==='all' ? COUNTRIES : COUNTRIES.filter(c=>c.region===currentCountryFilter);
+  grid.innerHTML = list.map(c=>`
+    <div class="country-card" onclick="openModal('${c.id}')">
+      <div class="cc-top">
+        <span class="cc-flag">${c.flag}</span>
+        <div><div class="cc-name">${c.name}</div><div class="cc-region">${regionLabel(c.region)}</div></div>
+      </div>
+      <div class="cc-tags">${c.tags.map((t,i)=>`<span class="tag ${c.tagClass[i]||'tag-pop'}">${t}</span>`).join('')}</div>
+      <div class="cc-stats">
+        <div class="cc-stat"><div class="cc-stat-label">ビザ費用</div><div class="cc-stat-value">${c.visa.fee}</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">月生活費</div><div class="cc-stat-value">${c.stats.costPerMonth}</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">最低賃金</div><div class="cc-stat-value">${c.stats.wage}</div></div>
+        <div class="cc-stat"><div class="cc-stat-label">最長滞在</div><div class="cc-stat-value">${c.visa.duration.split('（')[0]}</div></div>
+      </div>
+    </div>
+  `).join('');
+}
+function regionLabel(r){ return {oceania:'🌊 オセアニア',europe:'🏰 ヨーロッパ',asia:'🏯 アジア',latin:'🌎 南米',north:'🍁 北米'}[r]||r; }
+function filterCountries(region, btn){
+  currentCountryFilter = region;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCountries();
+}
+
+// ════════════════════════════════════════════════════════
+// MODAL
+// ════════════════════════════════════════════════════════
+function openModal(id){
+  currentModalCountry = COUNTRIES.find(c=>c.id===id);
+  currentModalTab = 'visa';
+  renderModal();
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('open'); document.body.style.overflow=''; }
+function handleOverlayClick(e){ if(e.target===document.getElementById('modal-overlay')) closeModal(); }
+function switchModalTab(tab){ currentModalTab=tab; renderModal(); }
+
+function renderModal(){
+  const c = currentModalCountry; if(!c) return;
+  const local = LOCAL_DATA[c.id];
+  const info = LOCAL_INFO && LOCAL_INFO[c.id];
+  const tabs = info ? ['visa','insurance','esim','news','localinfo'] : ['visa','insurance','esim','news'];
+  const tabLabels = {visa:'🛂 ビザ情報',insurance:'🏥 保険',esim:'📱 SIM',news:'📰 最新',localinfo:'🏘️ 現地情報'};
+  let body = '';
+
+  if(currentModalTab==='visa'){
+    body = `
+      <div class="info-grid">
+        <div class="info-item"><div class="label">対象年齢</div><div class="value">${c.visa.age}</div></div>
+        <div class="info-item"><div class="label">滞在期間</div><div class="value">${c.visa.duration}</div></div>
+        <div class="info-item"><div class="label">申請費用</div><div class="value">${c.visa.fee}</div></div>
+        <div class="info-item"><div class="label">申請方法</div><div class="value">${c.visa.method}</div></div>
+      </div>
+      <div class="info-grid">
+        <div class="info-item"><div class="label">為替レート</div><div class="value">${c.stats.rate}</div></div>
+        <div class="info-item"><div class="label">家賃目安</div><div class="value">${c.stats.rent}</div></div>
+        <div class="info-item" style="grid-column:1/-1"><div class="label">最低賃金</div><div class="value">${c.stats.wage}</div></div>
+      </div>
+      <div style="background:var(--bg);border-radius:10px;padding:14px;font-size:13px;line-height:1.7;margin-bottom:16px;">${c.overview}</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">申請に必要なもの</div>
+      <ul class="req-list">${c.requirements.map(r=>`<li>${r}</li>`).join('')}</ul>
+      <a class="apply-btn" href="${c.visa.link}" target="_blank">公式サイトで申請する →</a>
+    `;
+  } else if(currentModalTab==='insurance'){
+    const lIns = local&&local.localInsurance&&local.localInsurance.length ? local.localInsurance.map(ins=>`
+      <div class="ins-card" style="border-left:3px solid var(--green);">
+        <div class="ins-top"><div class="ins-name">${ins.provider}</div><div class="ins-price">${ins.monthly}</div></div>
+        ${ins.type?`<div class="ins-type">${ins.type}</div>`:''}
+        <div class="ins-features">${ins.features.map(f=>`<span class="ins-feature">${f}</span>`).join('')}</div>
+        ${ins.note?`<div style="font-size:12px;color:var(--green);margin-top:6px;">💡 ${ins.note}</div>`:''}
+        ${ins.link?`<a class="apply-btn" style="background:var(--green);" href="${ins.link}" target="_blank">詳細を見る →</a>`:''}
+      </div>`).join('') : '';
+    const jpIns = c.insurance ? c.insurance.map(ins=>`
+      <div class="ins-card">
+        <div class="ins-top"><div class="ins-name">${ins.provider}</div><div class="ins-price">${ins.monthly}</div></div>
+        <div style="font-size:12px;color:var(--muted);margin:4px 0;">${ins.coverage}</div>
+        <div class="ins-features">${ins.features.map(f=>`<span class="ins-feature">${f}</span>`).join('')}</div>
+        <a class="apply-btn" href="${ins.link}" target="_blank">詳細を見る →</a>
+      </div>`).join('') : '';
+    body = (lIns?`<div class="local-badge">💰 現地の保険（費用を抑えたい人向け）</div>${lIns}<div class="section-sep">── 日本の海外旅行保険 ──</div>`:'') + jpIns;
+
+  } else if(currentModalTab==='esim'){
+    const lSim = local&&local.localSim&&local.localSim.length ? local.localSim.map(s=>`
+      <div class="esim-card best">
+        <div class="esim-top"><div class="esim-provider">${s.provider}</div><div class="esim-price">${s.price}</div></div>
+        <div class="esim-meta">📦 ${s.plan}${s.network?' · 📡 '+s.network:''}</div>
+        ${s.note?`<div style="font-size:12px;color:var(--green);margin-top:6px;">💡 ${s.note}</div>`:''}
+        ${s.link?`<a class="apply-btn" style="background:var(--green);" href="${s.link}" target="_blank">公式サイト →</a>`:''}
+      </div>`).join('') : '';
+    const eSims = c.esims ? c.esims.map(e=>`
+      <div class="esim-card ${e.badge==='cheapest'?'best':''}">
+        ${e.badge==='cheapest'?`<div style="font-size:11px;color:var(--green);font-weight:700;margin-bottom:4px;">✅ ${e.label}</div>`:''}
+        <div class="esim-top"><div class="esim-provider">${e.provider}</div><div class="esim-price">${e.price}</div></div>
+        <div class="esim-meta">データ: ${e.plan} · 有効期間: ${e.days}</div>
+        <a class="apply-btn" href="${e.link}" target="_blank">購入する →</a>
+      </div>`).join('') : '';
+    body = (lSim?`<div class="local-badge">📲 現地SIM（電話番号も取れる・長期向き）</div>${lSim}<div class="section-sep">── 日本から買えるeSIM（出発前・短期向き） ──</div>`:'') + eSims;
+
+  } else if(currentModalTab==='news'){
+    body = c.news && c.news.length ? c.news.map(n=>`
+      <div style="padding:12px 0;border-bottom:1px solid var(--border);">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">${n.date}</div>
+        <div style="font-size:13px;"><span class="tag ${n.tagClass}" style="margin-right:6px;">${n.tag}</span>${n.text}</div>
+        ${n.source ? `<div style="margin-top:5px;"><a href="${n.link}" target="_blank" rel="noopener" style="font-size:11px;color:var(--primary);text-decoration:none;">📎 公式情報：${n.source} →</a></div>` : ''}
+      </div>`).join('') : '<p style="color:var(--muted);font-size:13px;padding:12px 0;">情報を準備中です。</p>';
+  } else if(currentModalTab==='localinfo' && info){
+    const renderCat = (title, items) => items && items.length ? `
+      <div class="local-cat">
+        <div class="local-cat-title">${title}</div>
+        ${items.map(it=>`
+          <div class="local-item">
+            <div class="local-item-icon">${it.icon||'📌'}</div>
+            <div class="local-item-body">
+              <div class="local-item-name">${it.name}${it.city?`<span class="local-item-city">${it.city}</span>`:''}</div>
+              <div class="local-item-note">${it.note}${it.url?` <a href="${it.url}" target="_blank" style="color:var(--primary);">→公式サイト</a>`:''}</div>
+            </div>
+          </div>`).join('')}
+      </div>` : '';
+    body = `<div class="local-info-section">
+      ${renderCat('🛒 スーパーマーケット', info.stores)}
+      ${renderCat('🏦 銀行口座', info.banks)}
+      ${renderCat('🚌 交通（ICカード）', info.transport)}
+      ${renderCat('💼 仕事探し', info.jobs)}
+      ${renderCat('📋 税金・スーパーアニュエーション', info.tax)}
+      ${info.tips&&info.tips.length ? `<div class="local-tips">
+        <div class="local-tips-title">💡 現地生活のコツ</div>
+        ${info.tips.map(t=>`<div class="local-tip-item">${t}</div>`).join('')}
+      </div>` : ''}
+    </div>`;
+  }
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-flag">${c.flag}</div>
+      <div class="modal-name">${c.name}</div>
+      <div style="font-size:12px;opacity:.85;margin-top:4px;">${c.tags.join(' · ')}</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">${tabs.map(t=>`<div class="modal-tab ${t===currentModalTab?'active':''}" onclick="switchModalTab('${t}')">${tabLabels[t]}</div>`).join('')}</div>
+      ${body}
+    </div>
+  `;
+}
+
+// ════════════════════════════════════════════════════════
+// CHECKLIST
+// ════════════════════════════════════════════════════════
+function renderChecklist(){
+  const el = document.getElementById('checklist-container'); if(!el) return;
+  let total=0,done=0;
+  CHECKLIST_PHASES.forEach(ph=>ph.items.forEach((_,i)=>{ total++; if(checklistState[ph.phase+'_'+i]) done++; }));
+  const pct = total>0 ? Math.round(done/total*100) : 0;
+  document.getElementById('progress-text').textContent = `${done} / ${total} 完了`;
+  document.getElementById('progress-pct').textContent = pct+'%';
+  document.getElementById('progress-fill').style.width = pct+'%';
+  el.innerHTML = CHECKLIST_PHASES.map(ph=>`
+    <div class="checklist-phase">
+      <div class="phase-header">
+        <span class="phase-icon">${ph.icon}</span>
+        <div>
+          <div class="phase-title">${ph.title}</div>
+          <div class="phase-count">${ph.items.filter((_,i)=>checklistState[ph.phase+'_'+i]).length} / ${ph.items.length}</div>
+        </div>
+      </div>
+      ${ph.items.map((item,i)=>{
+        const key=ph.phase+'_'+i, chk=!!checklistState[key];
+        return `<div class="checklist-item ${chk?'checked':''}" onclick="toggleCheck('${ph.phase}',${i})">
+          <div class="check-box">${chk?'✓':''}</div>
+          <div class="item-text">${item}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  `).join('');
+}
+function toggleCheck(phase,i){
+  const key=phase+'_'+i; checklistState[key]=!checklistState[key];
+  try{ localStorage.setItem('whnavi_checklist',JSON.stringify(checklistState)); }catch(e){}
+  renderChecklist();
+}
+function resetChecklist(){
+  if(!confirm('チェックリストをリセットしますか？')) return;
+  checklistState={};
+  try{ localStorage.removeItem('whnavi_checklist'); }catch(e){}
+  renderChecklist();
+}
+
+// ════════════════════════════════════════════════════════
+// COMPARE
+// ════════════════════════════════════════════════════════
+function renderCompare(){
+  const tbody = document.getElementById('compare-tbody');
+  if(tbody) tbody.innerHTML = COMPARE_DATA.map(d=>`
+    <tr>
+      <td><div class="country-cell">
+        <span>${d.flag}</span><span>${d.name}</span>
+        ${d.badge==='cheap'?'<span class="badge-cheap">格安</span>':''}
+        ${d.badge==='popular'?'<span class="badge-popular">人気</span>':''}
+      </div></td>
+      <td>${d.visaFee}</td>
+      <td>${d.flight}</td>
+      <td>${d.monthly}</td>
+      <td>${d.wage}</td>
+      <td>${d.duration}</td>
+    </tr>`).join('');
+
+  const ytCards = document.getElementById('yt-search-cards');
+  if(ytCards) ytCards.innerHTML = YT_SEARCHES.map(s=>{
+    const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(s.query)}&sp=CAI%253D`;
+    return `<a class="yt-search-card" href="${url}" target="_blank" rel="noopener">
+      <div class="yt-search-flag">${s.flag}</div>
+      <div class="yt-search-body">
+        <div class="yt-search-country">${s.country}</div>
+        <div class="yt-search-note">${s.note}</div>
+        <div class="yt-search-query">"${s.query}"</div>
+      </div>
+      <div class="yt-search-arrow">▶</div>
+    </a>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', ()=>{
+  renderFaq('home-faq');
+  renderRoadmap();
+  renderCountries();
+});
+
+// ════════════════════════════════════════════════════════
+// COST CALCULATOR
+// ════════════════════════════════════════════════════════
+const CALC_DATA = {
+  au:  {visa:65000, flightTokyo:80000, flightOsaka:85000, flightFukuoka:90000, monthlyBudget:170000, monthlyStd:190000, monthlyComfort:230000, insMonthly:5000},
+  ca:  {visa:26000, flightTokyo:110000, flightOsaka:115000, flightFukuoka:120000, monthlyBudget:180000, monthlyStd:220000, monthlyComfort:280000, insMonthly:6000},
+  nz:  {visa:19000, flightTokyo:75000, flightOsaka:80000, flightFukuoka:85000, monthlyBudget:140000, monthlyStd:160000, monthlyComfort:200000, insMonthly:5000},
+  uk:  {visa:210000, flightTokyo:100000, flightOsaka:105000, flightFukuoka:110000, monthlyBudget:220000, monthlyStd:270000, monthlyComfort:350000, insMonthly:7000},
+  ie:  {visa:30000, flightTokyo:90000, flightOsaka:95000, flightFukuoka:100000, monthlyBudget:180000, monthlyStd:210000, monthlyComfort:270000, insMonthly:6500},
+  de:  {visa:12000, flightTokyo:90000, flightOsaka:95000, flightFukuoka:100000, monthlyBudget:130000, monthlyStd:165000, monthlyComfort:210000, insMonthly:6000},
+  fr:  {visa:8000,  flightTokyo:90000, flightOsaka:95000, flightFukuoka:100000, monthlyBudget:150000, monthlyStd:185000, monthlyComfort:240000, insMonthly:6000},
+  pt:  {visa:14800, flightTokyo:90000, flightOsaka:95000, flightFukuoka:100000, monthlyBudget:100000, monthlyStd:135000, monthlyComfort:175000, insMonthly:5500},
+  es:  {visa:13000, flightTokyo:90000, flightOsaka:95000, flightFukuoka:100000, monthlyBudget:110000, monthlyStd:145000, monthlyComfort:190000, insMonthly:6000},
+  nl:  {visa:31500, flightTokyo:90000, flightOsaka:95000, flightFukuoka:100000, monthlyBudget:160000, monthlyStd:200000, monthlyComfort:250000, insMonthly:6500},
+  kr:  {visa:7000,  flightTokyo:25000, flightOsaka:20000, flightFukuoka:18000, monthlyBudget:100000, monthlyStd:125000, monthlyComfort:160000, insMonthly:5000},
+  tw:  {visa:5000,  flightTokyo:30000, flightOsaka:25000, flightFukuoka:25000, monthlyBudget:90000, monthlyStd:115000, monthlyComfort:150000, insMonthly:5000},
+  hk:  {visa:4400,  flightTokyo:25000, flightOsaka:22000, flightFukuoka:20000, monthlyBudget:120000, monthlyStd:160000, monthlyComfort:210000, insMonthly:5500},
+  ar:  {visa:3000,  flightTokyo:130000, flightOsaka:135000, flightFukuoka:140000, monthlyBudget:70000, monthlyStd:95000, monthlyComfort:130000, insMonthly:5500},
+  cl:  {visa:0,     flightTokyo:130000, flightOsaka:135000, flightFukuoka:140000, monthlyBudget:85000, monthlyStd:110000, monthlyComfort:145000, insMonthly:5500},
+};
+
+function calcUpdate(){
+  const country = document.getElementById('calc-country').value;
+  const months = parseInt(document.getElementById('calc-months').value);
+  const style = document.getElementById('calc-style').value;
+  const origin = document.getElementById('calc-origin').value;
+  document.getElementById('calc-months-val').textContent = months + 'ヶ月';
+  const d = CALC_DATA[country];
+  if(!d){ document.getElementById('calc-result').innerHTML='<div style="color:#fff;padding:10px;">データ準備中</div>'; return; }
+  const flight = d['flight'+origin.charAt(0).toUpperCase()+origin.slice(1)] || d.flightTokyo;
+  const monthlyKey = 'monthly'+style.charAt(0).toUpperCase()+style.slice(1);
+  const monthly = d[monthlyKey] || d.monthlyStd;
+  const insurance = d.insMonthly * months;
+  const living = monthly * months;
+  const reserve = Math.round(living * 0.15 / 10000) * 10000; // 15% buffer
+  const total = d.visa + flight + living + insurance + reserve;
+  document.getElementById('calc-result').innerHTML = `
+    <div class="calc-res-item"><div class="calc-res-label">✈️ 航空券（片道）</div><div class="calc-res-val">${(flight/10000).toFixed(0)}万円</div></div>
+    <div class="calc-res-item"><div class="calc-res-label">🛂 ビザ費用</div><div class="calc-res-val">${d.visa===0?'無料':(d.visa/10000).toFixed(1)+'万円'}</div></div>
+    <div class="calc-res-item"><div class="calc-res-label">🏠 生活費（${months}ヶ月）</div><div class="calc-res-val">${(living/10000).toFixed(0)}万円</div></div>
+    <div class="calc-res-item"><div class="calc-res-label">🏥 保険（${months}ヶ月）</div><div class="calc-res-val">${(insurance/10000).toFixed(1)}万円</div></div>
+    <div class="calc-res-item"><div class="calc-res-label">🆘 予備費（15%）</div><div class="calc-res-val">${(reserve/10000).toFixed(0)}万円</div></div>
+    <div class="calc-total"><div class="calc-total-label">💰 必要総額の目安</div><div class="calc-total-val">約 ${Math.ceil(total/10000)}万円</div></div>
+  `;
+}
+// Initialize calculator on page load
+document.addEventListener('DOMContentLoaded', ()=>{ if(document.getElementById('calc-country')) calcUpdate(); });
+
+</script>
+</body>
+</html>
